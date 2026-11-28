@@ -1,5 +1,10 @@
 # Super dependent S-boxes: the number of permutations of F₂ⁿ whose coordinates depend on all input bits
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24621884.svg)](https://doi.org/10.5281/zenodo.24621884)
+
+**Cite as:** Keita Yamamoto, *Super dependent S-boxes: exact number of 5-bit permutations whose coordinates depend on
+all input bits*, version 1.0, 2026. Zenodo, https://doi.org/10.5281/zenodo.24621884
+
 ## In plain words
 
 **What is an S-box?** Block ciphers such as AES scramble data by repeating two simple steps many times. One of them
