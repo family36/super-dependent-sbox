@@ -113,7 +113,8 @@ The kernels compute the same (m, e, t) per prefix as `tri_ab`: `build_L` collect
 atomicAdd; m, e, t do not depend on the order), `build_adj` sets symmetric adjacency bits and counts edges i < j, `count_tri`
 counts k > j adjacent to both with the triple condition. Functions are uint32 (N = 32 suffices for n ≤ 5); the per-prefix
 buffer has capacity 32768 ≥ |𝒟|/2 = 31850 and an overflow check; the kernels run in order on one stream. The CPU and GPU
-versions agree on every one of the 122536 prefixes of n = 5 (full runs give identical D_3, D_4, D_5).
+versions give identical totals D_3, D_4, D_5 for n = 5 over all 122536 prefixes, and agree prefix by prefix on
+randomly chosen prefixes (512 and 300 in two separate checks).
 
 ## Verification record
 Checked by an independent skeptic (verification.md, 2026-11-28): all Facts correct; code matches the description; exhaustive
