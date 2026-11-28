@@ -109,6 +109,7 @@ S(6) and S(7) digits come from rigorous Bonferroni bounds using the exact Cⁿ(k
 | C⁶(3) | `C6_3_primary/` (block factorisation + row fixing) | `independent_C6_3/` (different inner counting; n = 3, 4, 5 checked class by class) |
 | S*(n), n ≤ 4 | `code/component_nondegenerate.py`, `code/gpu_component.py` | `independent_C2_Sstar/sstar_enum.py` (enumeration of AGL(n,2)-normal forms) |
 
+Correctness proof of Algorithm A (the facts the computation relies on): `docs/algorithm_A_correctness.md`.
 Additional checks: S(2..4) reproduced; divisibility by n!·2ⁿ; O'Connor's upper bounds on Cⁿ(k); Monte Carlo;
 the **certificate** `data/certificate_n5.tsv.gz` (SHA-256 `34cded5e7063123caf2f7f6ed0966c7559ddb01fd629e59cff4915bee4d7cdcd`):
 one line per orbit representative (f₁, f₂) with weight and (m, edges, triangles); summing it gives S(5), and any line can
