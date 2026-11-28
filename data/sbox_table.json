@@ -1,0 +1,489 @@
+{
+ "Kuznyechik_pi": {
+  "n": 8,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "primary",
+  "source": "RFC 7801 (GOST R 34.12-2015 'Kuznyechik' in English), https://www.rfc-editor.org/rfc/rfc7801.txt , Section 4.1 (Nonlinear Bijection), table Pi' (decimal, 16 numbers per row in the RFC text = 11 per row in the RFC's own layout); Pi = Vec_8 o Pi' o Int_8"
+ },
+ "Camellia_s1": {
+  "n": 8,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "primary",
+  "source": "RFC 3713 (A Description of the Camellia Encryption Algorithm), https://www.rfc-editor.org/rfc/rfc3713.txt , Section 2.4.1 (F-function), SBOX1 table (decimal)"
+ },
+ "SM4_sbox": {
+  "n": 8,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "primary",
+  "source": "IETF Internet-Draft draft-ribose-cfrg-sm4-10, https://www.ietf.org/archive/id/draft-ribose-cfrg-sm4-10.txt , Section 6.2.3 'S-box S', Figure 1 (English description of the SM4 standard GB/T 32907-2016)"
+ },
+ "Keccak_chi": {
+  "n": 5,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "00111",
+   "01110",
+   "11100",
+   "11001",
+   "10011"
+  ],
+  "super_dependent": false,
+  "degenerate_coordinates": 5,
+  "degenerate_components": 10,
+  "status": "primary",
+  "source": "Keccak Team, 'Keccak specifications summary', https://keccak.team/keccak_specs_summary.html , section 'Pseudo-code description of the permutations', the '# chi step' line in Round[b](A,RC)"
+ },
+ "PRESENT": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 1,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "GIFT": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 1,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "PRINCE": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Midori_Sb0": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1101",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": false,
+  "degenerate_coordinates": 1,
+  "degenerate_components": 1,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Midori_Sb1": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "SKINNY_64_S4": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1110",
+   "1101"
+  ],
+  "super_dependent": false,
+  "degenerate_coordinates": 2,
+  "degenerate_components": 2,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "RECTANGLE": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 1,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Piccolo": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1110",
+   "1101"
+  ],
+  "super_dependent": false,
+  "degenerate_coordinates": 2,
+  "degenerate_components": 2,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Serpent_S0": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 1,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Serpent_S1": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 1,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Serpent_S2": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 2,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Serpent_S3": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 1,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Serpent_S4": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Serpent_S5": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Serpent_S6": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Serpent_S7": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 1,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Twofish_Q0_T0": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Twofish_Q0_T1": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Twofish_Q0_T2": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Twofish_Q0_T3": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Twofish_Q1_T0": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 1,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Twofish_Q1_T1": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Twofish_Q1_T2": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Twofish_Q1_T3": {
+  "n": 4,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "1111",
+   "1111",
+   "1111",
+   "1111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "Ascon": {
+  "n": 5,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "11011",
+   "11111",
+   "01111",
+   "11111",
+   "11111"
+  ],
+  "super_dependent": false,
+  "degenerate_coordinates": 2,
+  "degenerate_components": 7,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "AES": {
+  "n": 8,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111",
+   "11111111"
+  ],
+  "super_dependent": true,
+  "degenerate_coordinates": 0,
+  "degenerate_components": 0,
+  "status": "secondary (Sage only)",
+  "source": ""
+ },
+ "SKINNY_128_S8": {
+  "n": 8,
+  "permutation": true,
+  "dependency_matrix_rows_msb_first": [
+   "11111111",
+   "11111111",
+   "01000110",
+   "00001111",
+   "11111101",
+   "00001101",
+   "11010000",
+   "11111101"
+  ],
+  "super_dependent": false,
+  "degenerate_coordinates": 6,
+  "degenerate_components": 31,
+  "status": "secondary (Sage only)",
+  "source": ""
+ }
+}

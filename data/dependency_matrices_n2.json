@@ -1,0 +1,21 @@
+{
+ "n": 2,
+ "hall_classes": 3,
+ "hall_matrices": 7,
+ "realizable_classes": 2,
+ "realizable_matrices": 6,
+ "hall_but_not_realizable": [
+  [
+   "11",
+   "11"
+  ]
+ ],
+ "counts": {
+  "01,10": "4",
+  "01,11": "4"
+ },
+ "class_sizes": {
+  "01,10": 2,
+  "01,11": 4
+ }
+}

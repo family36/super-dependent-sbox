@@ -1,0 +1,27 @@
+n=2: brute force agrees
+n=3: brute force agrees
+n=1:
+  exactly 0 degenerate: 0  (0.000000e+00)
+  exactly 1 degenerate: 2  (1.000000e+00)
+n=2:
+  exactly 0 degenerate: 0  (0.000000e+00)
+  exactly 1 degenerate: 16  (6.666667e-01)
+  exactly 2 degenerate: 8  (3.333333e-01)
+n=3:
+  exactly 0 degenerate: 24576  (6.095238e-01)
+  exactly 1 degenerate: 11520  (2.857143e-01)
+  exactly 2 degenerate: 3456  (8.571429e-02)
+  exactly 3 degenerate: 768  (1.904762e-02)
+n=4:
+  exactly 0 degenerate: 19344102217728  (9.245470e-01)
+  exactly 1 degenerate: 1520319504384  (7.266333e-02)
+  exactly 2 degenerate: 56753786880  (2.712534e-03)
+  exactly 3 degenerate: 1576574976  (7.535204e-05)
+  exactly 4 degenerate: 37804032  (1.806835e-06)
+n=5:
+  exactly 0 degenerate: 262991443122826122033804556173127680  (9.994702e-01)
+  exactly 1 degenerate: 139360068295977531507734781235200  (5.296227e-04)
+  exactly 2 degenerate: 33736973277908388012488908800  (1.282137e-07)
+  exactly 3 degenerate: 5597024429118609714585600  (2.127088e-11)
+  exactly 4 degenerate: 1127633399819913523200  (4.285448e-15)
+  exactly 5 degenerate: 630999279088619520  (2.398044e-18)

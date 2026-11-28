@@ -1,0 +1,4 @@
+classes without a plan: []
+  j= 2 |S|= 1 #g= 6 orbits= 3 max leaves/g= 45158400 max distinct/g= 4900 total leaves= 135475200
+[3206/3237] ['00001', '00001', '00001', '00010', '01101'] split j=2 est=4.29e+09 M=2497078886400 18.3s total=18s
+S(5) marker

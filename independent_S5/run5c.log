@@ -1,0 +1,60 @@
+classes without a plan: []
+  j= 2 |S|= 1 #g= 6 orbits= 3 max leaves/g= 145152000 max distinct/g= 94854 total leaves= 335462400
+[3207/3237] ['00001', '00001', '00001', '00010', '01110'] split j=2 est=4.29e+09 M=2497078886400 71.8s total=72s
+  j= 2 |S|= 1 #g= 2 orbits= 1 max leaves/g= 45158400 max distinct/g= 4900 total leaves= 45158400
+[3208/3237] ['00001', '00001', '00001', '00010', '01111'] split j=2 est=4.29e+09 M=832359628800 15.5s total=87s
+  j= 2 |S|= 1 #g= 6 orbits= 3 max leaves/g= 220550400 max distinct/g= 94854 total leaves= 410860800
+[3209/3237] ['00001', '00001', '00001', '00010', '11100'] split j=2 est=4.29e+09 M=3713104281600 78.7s total=166s
+  j= 2 |S|= 1 #g= 2 orbits= 1 max leaves/g= 45158400 max distinct/g= 4900 total leaves= 45158400
+[3210/3237] ['00001', '00001', '00001', '00010', '11101'] split j=2 est=4.29e+09 M=832359628800 16.5s total=182s
+  j= 2 |S|= 1 #g= 2 orbits= 1 max leaves/g= 145152000 max distinct/g= 94854 total leaves= 145152000
+[3211/3237] ['00001', '00001', '00001', '00010', '11110'] split j=2 est=4.29e+09 M=832359628800 58.1s total=241s
+  j= 2 |S|= 1 #g= 6 orbits= 3 max leaves/g= 61710336 max distinct/g= 72702 total leaves= 163565568
+[3212/3237] ['00001', '00001', '00010', '00010', '01101'] split j=2 est=4.29e+09 M=509607936000 18.9s total=260s
+  j= 2 |S|= 1 #g= 2 orbits= 1 max leaves/g= 40144896 max distinct/g= 30276 total leaves= 40144896
+[3213/3237] ['00001', '00001', '00010', '00010', '01111'] split j=2 est=4.29e+09 M=152882380800 14.7s total=274s
+  j= 2 |S|= 1 #g= 6 orbits= 3 max leaves/g= 166544640 max distinct/g= 157104 total leaves= 289965312
+[3214/3237] ['00001', '00001', '00010', '00010', '11100'] split j=2 est=4.29e+09 M=880108830720 52.6s total=327s
+  j= 2 |S|= 1 #g= 2 orbits= 1 max leaves/g= 61710336 max distinct/g= 72702 total leaves= 61710336
+[3215/3237] ['00001', '00001', '00010', '00010', '11101'] split j=2 est=4.29e+09 M=178362777600 15.9s total=343s
+  j= 3 |S|= 1 #g= 6 orbits= 3 max leaves/g= 46457856 max distinct/g= 97266 total leaves= 126028800
+[3216/3237] ['00001', '00001', '00010', '00100', '01011'] split j=3 est=4.29e+09 M=300192104448 15.2s total=358s
+  j= 3 |S|= 1 #g= 6 orbits= 3 max leaves/g= 57910272 max distinct/g= 262038 total leaves= 162278400
+[3217/3237] ['00001', '00001', '00010', '00100', '01110'] split j=3 est=4.29e+09 M=261608177664 26.7s total=385s
+  j= 3 |S|= 1 #g= 2 orbits= 1 max leaves/g= 46457856 max distinct/g= 60516 total leaves= 46457856
+[3218/3237] ['00001', '00001', '00010', '00100', '01111'] split j=3 est=4.29e+09 M=161493811200 15.0s total=400s
+  j= 3 |S|= 1 #g= 6 orbits= 3 max leaves/g= 41352192 max distinct/g= 132816 total leaves= 120923136
+[3219/3237] ['00001', '00001', '00010', '00100', '11001'] split j=3 est=4.29e+09 M=212860403712 16.6s total=416s
+  j= 3 |S|= 1 #g= 6 orbits= 3 max leaves/g= 84381696 max distinct/g= 369108 total leaves= 182077440
+[3220/3237] ['00001', '00001', '00010', '00100', '11010'] split j=3 est=4.29e+09 M=202908893184 35.7s total=452s
+  j= 3 |S|= 1 #g= 2 orbits= 1 max leaves/g= 39785472 max distinct/g= 97266 total leaves= 39785472
+[3221/3237] ['00001', '00001', '00010', '00100', '11011'] split j=3 est=4.29e+09 M=69349146624 15.6s total=468s
+  j= 3 |S|= 1 #g= 2 orbits= 1 max leaves/g= 57910272 max distinct/g= 262038 total leaves= 57910272
+[3222/3237] ['00001', '00001', '00010', '00100', '11110'] split j=3 est=4.29e+09 M=50057183232 26.9s total=495s
+  j= 4 |S|= 1 #g= 6 orbits= 3 max leaves/g= 48276992 max distinct/g= 503880 total leaves= 125635072
+[3223/3237] ['00001', '00010', '00100', '01000', '10011'] split j=4 est=4.29e+09 M=68842225664 20.2s total=515s
+  j= 4 |S|= 1 #g= 2 orbits= 1 max leaves/g= 38679040 max distinct/g= 278674 total leaves= 38679040
+[3224/3237] ['00001', '00010', '00100', '01000', '10111'] split j=4 est=4.29e+09 M=24934350848 14.2s total=529s
+  j= 0 |S|= 1 #g= 12870 orbits= 555 max leaves/g= 5368048 max distinct/g= 149007 total leaves= 1510615440
+[3225/3237] ['00001', '00010', '00100', '01000'] split j=0 est=6.75e+09 M=1564582233600 23.7s total=553s
+  j= 0 |S|= 2 #g= 9800 orbits= 252 max leaves/g= 1364224 max distinct/g= 35344 total leaves= 76824960
+[3226/3237] ['00001', '00010', '00100', '01000', '01111'] split j=0 est=6.75e+09 M=65701675008 4.4s total=557s
+  j= 2 |S|= 1 #g= 70 orbits= 14 max leaves/g= 220550400 max distinct/g= 187476 total leaves= 1142346240
+[3227/3237] ['00001', '00001', '00001', '00010', '01100'] split j=2 est=9.40e+09 M=11598411202560 80.2s total=637s
+  j= 2 |S|= 1 #g= 70 orbits= 14 max leaves/g= 166544640 max distinct/g= 1337310 total leaves= 885155328
+[3228/3237] ['00001', '00001', '00010', '00010', '01100'] split j=2 est=9.40e+09 M=2361597493248 57.5s total=695s
+  j= 3 |S|= 1 #g= 70 orbits= 14 max leaves/g= 46457856 max distinct/g= 308158 total leaves= 549927936
+[3229/3237] ['00001', '00001', '00010', '00100', '01001'] split j=3 est=9.40e+09 M=1574249693184 22.1s total=717s
+  j= 3 |S|= 1 #g= 70 orbits= 14 max leaves/g= 84381696 max distinct/g= 1261438 total leaves= 664694784
+[3230/3237] ['00001', '00001', '00010', '00100', '01010'] split j=3 est=9.40e+09 M=840571551744 40.3s total=757s
+  j= 3 |S|= 1 #g= 70 orbits= 14 max leaves/g= 140526336 max distinct/g= 2689590 total leaves= 723954240
+[3231/3237] ['00001', '00001', '00010', '00100', '11000'] split j=3 est=9.40e+09 M=765567664128 55.1s total=812s
+  j= 4 |S|= 1 #g= 70 orbits= 14 max leaves/g= 69488640 max distinct/g= 2975910 total leaves= 571181952
+[3232/3237] ['00001', '00010', '00100', '01000', '10001'] split j=4 est=9.40e+09 M=243079987200 34.8s total=847s
+  j= 0 |S|= 2 #g= 29400 orbits= 756 max leaves/g= 1364224 max distinct/g= 113778 total leaves= 250070656
+[3233/3237] ['00001', '00010', '00100', '00111', '01000'] split j=0 est=2.02e+10 M=115570376704 14.0s total=861s
+  j= 2 |S|= 1 #g= 12870 orbits= 555 max leaves/g= 8988416 max distinct/g= 440948 total leaves= 927771904
+[3234/3237] ['00001', '00010', '00011', '00100', '01000'] split j=2 est=1.08e+11 M=420535468032 71.5s total=933s
+  j= 1 |S|= 1 #g= 12870 orbits= 555 max leaves/g= 140526336 max distinct/g= 4236306 total leaves= 18200947200
+[3235/3237] ['00001', '00001', '00010', '00100', '01000'] split j=1 est=1.73e+12 M=14046768267264 1380.4s total=2313s
+[end-of-run5c marker]

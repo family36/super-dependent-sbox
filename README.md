@@ -1,0 +1,115 @@
+# Super dependent S-boxes: the number of permutations of F₂ⁿ whose coordinates depend on all input bits
+
+A permutation F = (f₁, …, fₙ) of 𝔽₂ⁿ (an n-bit S-box) is **super dependent** (O'Connor: *nondegenerate*) if every
+coordinate function fₖ essentially depends on every input variable xⱼ. Let **S(n)** be the number of such permutations.
+
+This repository contains exact computations of S(5) and related quantities, two independent implementations of
+every main number, a certificate for S(5), and scripts to reproduce or spot-check everything.
+
+> **Status.** These results have not yet been peer reviewed. A preprint is in preparation. The computations and
+> proofs were carried out with AI assistance (see [AI use](#ai-use)); every main number was confirmed by at least two
+> independently written programs.
+
+## Background
+- L. O'Connor introduced the problem (*Enumerating Nondegenerate Permutations*, EUROCRYPT '91, LNCS 547, 368–377,
+  doi:10.1007/3-540-46416-6_31), proved
+  S(n) = Σₖ (−1)ᵏ C(n,k) Cⁿ(k) ((2ⁿ⁻ᵏ)!)^(2ᵏ),
+  where **Cⁿ(k)** is the number of ordered k-tuples of degenerate Boolean functions that are jointly balanced, and
+  showed S(n)/(2ⁿ)! → 1. In later papers (Cryptologia 17(1), 1993; Discrete Appl. Math. 73, 1997,
+  doi:10.1016/0166-218X(95)00117-A) he wrote that finding an exact expression for the Cⁿ(i) "appears to be a hard
+  combinatorial problem".
+- S(3) = 24576 was computed by exhaustive search (Karpova–Pankratova, Prikl. Diskr. Mat. Prilozh. 10, 2017,
+  doi:10.17223/2226308X/10/15).
+- The question was posed again as an open problem at the International Olympiad in Cryptography **NSUCRYPTO 2022**
+  (Problem 5, "Super dependent S-box": *find the number for arbitrary n*). The solutions paper (arXiv:2310.05641,
+  Sect. 4.15) reports S(4) = 19344102217728 and Monte Carlo estimates for n = 5. The problem is listed as unsolved at
+  https://nsucrypto.nsu.ru/unsolved-problems/.
+
+## Results
+
+### S(n)
+| n | S(n) | S(n)/(2ⁿ)! |
+|---|---|---|
+| 2 | 0 | 0 |
+| 3 | 24576 | 0.6095 |
+| 4 | 19344102217728 | 0.92455 |
+| **5** | **262991443122826122033804556173127680** | **0.99947025** |
+| 6 | 1268869306877335952292678… (first 25 of 90 digits) | 0.99999998819 |
+| 7 | 38562048236258042028989352132525181… (first 35 of 216 digits) | 1 − 3.7×10⁻¹⁸ |
+
+S(6) and S(7) digits come from rigorous Bonferroni bounds using the exact Cⁿ(k) below (k ≤ 3 for n = 6, k ≤ 2 for n = 7).
+
+### Cⁿ(k)
+| n \ k | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| 2 | 4 | 8 | | | |
+| 3 | 12 | 120 | 768 | | |
+| 4 | 252 | 31000 | 1687296 | 37804032 | |
+| **5** | 63700 | 1277145000 | 5088826059360 | 3450892322434560 | 630999279088619520 |
+| **6** | 3606290612 | 2786452083993019880 | 187770206225230020626622240 | | |
+| **7** | 12828368973975893660 | 24627833865335104239904574155922651736 | | | |
+
+### Further exact data
+- **Number of degenerate coordinates.** Exact distribution of the number of degenerate coordinates of a random
+  permutation for n ≤ 5 (`data/degenerate_count_distribution.txt`). At n = 5 degeneracies are positively correlated
+  (about 14% more pairs than independence predicts).
+- **Dependency matrices.** For n ≤ 5, the exact number of permutations with every prescribed dependency matrix
+  (`data/dependency_matrices_n*.json`). Realizable matrices (up to row/column permutations): n = 2: 2 of 3 Hall
+  matrices, n = 3: 11/15, n = 4: 120/149, n = 5: 2813/3237.
+  **Conjecture** (verified for all n ≤ 5): a 0/1 matrix is the dependency matrix of some permutation iff
+  (H) every r rows depend on ≥ r variables in total and (L) the rows with one or two dependencies are linearly
+  independent as vectors eₐ / eₐ + e_b over 𝔽₂. Necessity is elementary; sufficiency is open.
+- **Basis-free version** S*(n) (every nonzero component v·F depends on all variables): S*(2) = 0, S*(3) = 13440,
+  S*(4) = 15602985861120 (two independent implementations). S*(5) = 262267822440298786727221756963061760
+  (one implementation with internal consistency checks; **not yet independently confirmed**).
+- **S-boxes used in practice** (`data/sbox_table.json`). Tables checked against the primary sources: PRESENT, GIFT,
+  SKINNY-64 S4, SKINNY-128 S8, Midori Sb0/Sb1, Ascon, AES (`data/sboxes_primary_check.json`), and Kuznyechik,
+  Camellia s1, SM4 (RFC / IETF texts), Keccak χ (from its defining formula). Not super dependent: Keccak χ, Ascon,
+  Midori Sb0, SKINNY-64 S4, SKINNY-128 S8.
+
+## Verification
+| Quantity | Implementation A | Implementation B (written independently, without reading A) |
+|---|---|---|
+| S(5), every C⁵(k) | `code/degenerate_tri.py`, `code/gpu_tri.py`: inclusion–exclusion over sets of degenerate rows, orbit reduction of (f₁, f₂), XOR reformulation and bitset triangle counting | `independent_S5/`: inclusion–exclusion over sets of (row, variable) pairs, 3237 classes, meet-in-the-middle over one input variable. Each C⁵(k) is reassembled from its per-class data and agrees |
+| C⁶(2), C⁷(2) | `code/d2_general.py` (Walsh-sum DP) | `independent_C2_Sstar/c2_dp.py` (different inner DP), brute force for n ≤ 4 |
+| C⁶(3) | `C6_3_primary/` (block factorisation + row fixing) | `independent_C6_3/` (different inner counting; n = 3, 4, 5 checked class by class) |
+| S*(n), n ≤ 4 | `code/component_nondegenerate.py`, `code/gpu_component.py` | `independent_C2_Sstar/sstar_enum.py` (enumeration of AGL(n,2)-normal forms) |
+
+Additional checks: S(2..4) reproduced; divisibility by n!·2ⁿ; O'Connor's upper bounds on Cⁿ(k); Monte Carlo;
+the **certificate** `data/certificate_n5.tsv.gz` (SHA-256 `34cded5e7063123caf2f7f6ed0966c7559ddb01fd629e59cff4915bee4d7cdcd`):
+one line per orbit representative (f₁, f₂) with weight and (m, edges, triangles); summing it gives S(5), and any line can
+be re-counted by the definition-level script `code/spot_check.py` (pure Python).
+
+## Reproducing
+Python ≥ 3.10. Pure-Python checks need nothing else; full recomputation uses numba (CPU) or CuPy (NVIDIA GPU).
+```
+cd code
+python brute.py                                  # S(1..3) by exhaustive search
+python d2_general.py 2 3 4 5 6 7                 # C^n(1), C^n(2) without enumerating functions
+python spot_check.py 5 1300 0                    # re-count 5 random certificate lines from the definition
+python degenerate_count_distribution.py          # distribution of degenerate coordinates (checked by brute force for n<=3)
+NUMBA_NUM_THREADS=8 python degenerate_tri.py 5   # S(5) on the CPU (~30 min with 16 threads)
+python gpu_tri.py 5                              # S(5) on the GPU (~1 min on an RTX 5070 Ti)
+python dependency_matrices.py 5 ../independent_S5  # exact counts for every dependency matrix (n=5: ~2 min, ~2 GB)
+```
+Summing the certificate (pure Python):
+```python
+import gzip; from math import comb, factorial
+D=[1,63700,0,0,0,0]
+for l in gzip.open("data/certificate_n5.tsv.gz","rt"):
+    if l[0]=="#": continue
+    a,b,w,m,e,t=l.split(); w,m,e,t=int(w),int(m),int(e),int(t)
+    D[2]+=w; D[3]+=2*w*m; D[4]+=8*w*e; D[5]+=48*w*t
+print(sum((-1)**r*comb(5,r)*D[r]*factorial(1<<(5-r))**(1<<r) for r in range(6)))
+```
+`code/verify_sboxes_primary.py` compares S-box tables with text extracted from the primary documents, which are not
+redistributed here.
+
+## AI use
+The search for the problem, the literature study, the algorithms, the code, the independent re-implementations and the
+verification were carried out with Claude (Anthropic) models acting as separate agents (generation and verification in
+separate contexts). The human author did not verify the computations or proofs line by line; correctness rests on the
+agreement of independently written implementations and on the checks listed above.
+
+## License
+Code: MIT License. Data, results and documentation: CC BY 4.0. Copyright (c) 2026 Keita Yamamoto. See `LICENSE`.

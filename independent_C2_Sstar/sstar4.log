@@ -1,0 +1,5 @@
+n=4 canonical=64864800 allgood=48372352 S*=15602985861120 S=19344102217728 time=5.7s
+
+real	0m6.108s
+user	0m0.000s
+sys	0m0.015s

@@ -1,0 +1,49 @@
+   orbit 1/756 leaves=495616 elapsed=0s
+   orbit 51/756 leaves=822272 elapsed=0s
+   orbit 101/756 leaves=205344 elapsed=0s
+   orbit 151/756 leaves=193472 elapsed=0s
+   orbit 201/756 leaves=404928 elapsed=0s
+   orbit 251/756 leaves=197120 elapsed=0s
+   orbit 301/756 leaves=418752 elapsed=0s
+   orbit 351/756 leaves=129600 elapsed=1s
+   orbit 401/756 leaves=208448 elapsed=1s
+   orbit 451/756 leaves=313600 elapsed=1s
+   orbit 501/756 leaves=295808 elapsed=1s
+   orbit 551/756 leaves=464384 elapsed=1s
+   orbit 601/756 leaves=313600 elapsed=1s
+   orbit 651/756 leaves=252160 elapsed=1s
+   orbit 701/756 leaves=661184 elapsed=1s
+   orbit 751/756 leaves=1364224 elapsed=1s
+   orbit 756/756 leaves=1020032 elapsed=1s
+  j=0 |S|=2 #g=29400 orbits=756 max leaves/g=1364224
+VALIDATE 1,2,4,7,8 j 0 gpu 115570376704 cpu 115570376704 match True 2s
+   orbit 1/555 leaves=2663424 elapsed=0s
+   orbit 51/555 leaves=1708032 elapsed=0s
+   orbit 101/555 leaves=1069152 elapsed=0s
+   orbit 151/555 leaves=1212672 elapsed=0s
+   orbit 201/555 leaves=1340320 elapsed=0s
+   orbit 251/555 leaves=2092640 elapsed=0s
+   orbit 301/555 leaves=1394944 elapsed=0s
+   orbit 351/555 leaves=1181536 elapsed=1s
+   orbit 401/555 leaves=911744 elapsed=1s
+   orbit 451/555 leaves=3056256 elapsed=1s
+   orbit 501/555 leaves=3314048 elapsed=1s
+   orbit 551/555 leaves=6410240 elapsed=1s
+   orbit 555/555 leaves=8988416 elapsed=1s
+  j=2 |S|=1 #g=12870 orbits=555 max leaves/g=8988416
+VALIDATE 1,2,3,4,8 j 2 gpu 420535468032 cpu 420535468032 match True 1s
+   orbit 1/555 leaves=46457856 elapsed=0s
+   orbit 51/555 leaves=32184576 elapsed=1s
+   orbit 101/555 leaves=30527904 elapsed=2s
+   orbit 151/555 leaves=24306432 elapsed=2s
+   orbit 201/555 leaves=28199520 elapsed=3s
+   orbit 251/555 leaves=44469024 elapsed=4s
+   orbit 301/555 leaves=34253760 elapsed=5s
+   orbit 351/555 leaves=26330400 elapsed=6s
+   orbit 401/555 leaves=24960384 elapsed=7s
+   orbit 451/555 leaves=60253056 elapsed=8s
+   orbit 501/555 leaves=34177920 elapsed=9s
+   orbit 551/555 leaves=84381696 elapsed=10s
+   orbit 555/555 leaves=140526336 elapsed=10s
+  j=1 |S|=1 #g=12870 orbits=555 max leaves/g=140526336
+VALIDATE 1,1,2,4,8 j 1 gpu 14046768267264 cpu 14046768267264 match True 11s

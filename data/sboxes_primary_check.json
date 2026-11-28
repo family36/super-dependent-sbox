@@ -1,0 +1,42 @@
+{
+ "PRESENT": {
+  "primary_source": "Bogdanov et al. CHES 2007, sBoxLayer table",
+  "parsed_is_permutation": true,
+  "matches_table_used": true
+ },
+ "GIFT": {
+  "primary_source": "Banik et al. ePrint 2017/622, Table 3",
+  "parsed_is_permutation": true,
+  "matches_table_used": true
+ },
+ "SKINNY_64_S4": {
+  "primary_source": "Beierle et al. ePrint 2016/660, Table 2",
+  "parsed_is_permutation": true,
+  "matches_table_used": true
+ },
+ "SKINNY_128_S8": {
+  "primary_source": "Beierle et al. ePrint 2016/660, Appendix A",
+  "parsed_is_permutation": true,
+  "matches_table_used": true
+ },
+ "Midori_Sb0": {
+  "primary_source": "Banik et al. ePrint 2015/1142, Table 4",
+  "parsed_is_permutation": true,
+  "matches_table_used": true
+ },
+ "Midori_Sb1": {
+  "primary_source": "Banik et al. ePrint 2015/1142, Table 4",
+  "parsed_is_permutation": true,
+  "matches_table_used": true
+ },
+ "Ascon": {
+  "primary_source": "NIST SP 800-232, Table 6",
+  "parsed_is_permutation": true,
+  "matches_table_used": true
+ },
+ "AES": {
+  "primary_source": "FIPS 197 (2023 update), Table 4 (column-major in the text extract; checked by the Sect. 5.1.1 example)",
+  "parsed_is_permutation": true,
+  "matches_table_used": true
+ }
+}

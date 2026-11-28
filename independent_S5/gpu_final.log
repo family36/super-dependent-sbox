@@ -1,0 +1,15 @@
+   orbit 1/555 leaves=38679040 elapsed=0s
+   orbit 51/555 leaves=44676736 elapsed=1s
+   orbit 101/555 leaves=38526272 elapsed=2s
+   orbit 151/555 leaves=28831392 elapsed=3s
+   orbit 201/555 leaves=27298016 elapsed=4s
+   orbit 251/555 leaves=37045088 elapsed=5s
+   orbit 301/555 leaves=31235488 elapsed=7s
+   orbit 351/555 leaves=32723872 elapsed=8s
+   orbit 401/555 leaves=30033408 elapsed=9s
+   orbit 451/555 leaves=62052864 elapsed=10s
+   orbit 501/555 leaves=40514688 elapsed=11s
+   orbit 551/555 leaves=48276992 elapsed=13s
+   orbit 555/555 leaves=119031296 elapsed=13s
+  j=0 |S|=1 #g=12870 orbits=555 max leaves/g=119031296
+FINAL 1,2,4,8,16 M 4534869573632 13s

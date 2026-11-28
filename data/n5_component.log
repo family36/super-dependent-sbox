@@ -1,0 +1,14 @@
+  256/122536 prefixes, 15s
+  13056/122536 prefixes, 277s
+  25856/122536 prefixes, 509s
+  38656/122536 prefixes, 755s
+  51456/122536 prefixes, 1007s
+  64256/122536 prefixes, 1214s
+  77056/122536 prefixes, 1426s
+  89856/122536 prefixes, 1719s
+  102656/122536 prefixes, 1927s
+  115456/122536 prefixes, 2184s
+  GPU part done in 2476s; raw tables saved to component_n5_raw.npz
+  d=5: 3109207 distinct D; computing phi/b on the host (vectorized)
+n=5: tuple counts (should equal C^n(d)): {3: 5088826059360, 4: 3450892322434560, 5: 630999279088619520}; triangles 1913239655928; host 12s
+S*(5) = 262267822440298786727221756963061760  (0.996720207698 of (2^n)!)

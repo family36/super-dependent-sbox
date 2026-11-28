@@ -1,0 +1,6 @@
+brute C2 2 8
+brute C2 3 120
+brute C2 4 31000
+bad classes n=3: 0
+bad classes n=4: 0
+bad classes n=5: 0
