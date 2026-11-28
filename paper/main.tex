@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Dg}{\mathcal{D}}
+
+\title{The number of $5$-bit permutations whose coordinate functions\\ depend on all input bits}
+\author{Keita Yamamoto}
+\date{}
+
+\emergencystretch=2em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A permutation $F=(f_1,\dots,f_n)$ of $\F_2^n$ (an $n$-bit S-box) is called \emph{nondegenerate} or
+\emph{super dependent} if every coordinate function $f_k$ essentially depends on every input variable.
+Let $S(n)$ be the number of such permutations. O'Connor (EUROCRYPT~'91) expressed $S(n)$ by
+inclusion--exclusion in terms of the numbers $C^n(k)$ of $k$-tuples of degenerate Boolean functions that form
+the first $k$ coordinates of a permutation, and later described finding the $C^n(k)$ exactly as ``a hard
+combinatorial problem''. The question was posed again as an open problem at the International Olympiad in
+Cryptography NSUCRYPTO~2022, where $S(4)=19\,344\,102\,217\,728$ was obtained. We compute all $C^5(k)$ and obtain
+\[
+S(5) = 262\,991\,443\,122\,826\,122\,033\,804\,556\,173\,127\,680 ,
+\]
+confirmed by two independently written programs based on different decompositions, together with a
+certificate that can be spot-checked by a short script. We also compute $C^6(1),C^6(2),C^6(3)$ and
+$C^7(1),C^7(2)$, which determine the first $25$ of the $90$ digits of $S(6)$ and the first $35$ of the $216$
+digits of $S(7)$; the exact distribution of the number of degenerate coordinates for $n\le 5$; the number of
+permutations with every prescribed dependency matrix for $n\le 5$, which suggests a simple characterization of
+the realizable dependency matrices; the basis-independent analogue for $n\le4$; and the status of S-boxes used
+in practice.
+\end{abstract}
+
+\section{Introduction}
+
+A basic design criterion for block ciphers is that every output bit should depend on every input bit
+(\emph{completeness}); for an S-box this means that each coordinate function depends on all input variables.
+O'Connor called such permutations \emph{nondegenerate} and studied how many there are
+\cite{oconnor1991,oconnor1993,oconnor1997}. He proved the exact inclusion--exclusion formula
+\eqref{eq:ie} below and that almost all permutations are nondegenerate, but noted that ``an exact expression for
+$|\mathcal{N}^{n,n}|$ reduces to finding an exact expression for the $C^n(i)$, which unfortunately appears to be a hard
+combinatorial problem'' \cite{oconnor1993,oconnor1997}. In the 1991 paper he wrote that ``these coefficients can
+be calculated exactly [16], but the resulting expression is cumbersome'' \cite[p.~372]{oconnor1991}, where [16] is a
+University of Waterloo technical report (no.~2527, 1991) that we could not obtain; we therefore cannot tell whether it
+contains an exact expression or numerical values. The later papers \cite{oconnor1993,oconnor1997} contain no exact
+values of $C^n(k)$ for $k\ge2$ or of $|\mathcal{N}^{n,n}|$.
+
+The same question reappeared, apparently independently, as Problem~5 ``Super dependent S-box'' of the second
+round of NSUCRYPTO~2022 \cite{nsucrypto2022problem}:
+\begin{quote}
+\emph{The problem.} Find the number of permutations on $\F_2^n$ such that all their coordinate functions
+essentially depend on all $n$ variables, namely Q1 Solve the problem for $n = 2, 3$. Q2 Problem for a special
+prize! Solve the problem for arbitrary $n$.
+\end{quote}
+The solutions paper \cite{nsucrypto2022solutions} reports $S(2)=0$, $S(3)=24576$ (computed earlier by exhaustive
+search in \cite{karpova2017}), $S(4)=19\,344\,102\,217\,728$, the inclusion--exclusion formula (rediscovered by a
+participating team), the divisibility $n!\,2^n\mid S(n)$, and Monte Carlo estimates for $n=4,5$. The problem is still
+listed as unsolved by the organisers. To our knowledge no exact value of $S(n)$ for $n\ge 5$ and no exact value of $C^n(k)$ for $k\ge2$, $n\ge5$ had
+been published.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item All $C^5(k)$ and $S(5)$ (Theorem~\ref{thm:main}), computed by two independent algorithms (Sections~\ref{sec:algA}--\ref{sec:algB})
+  and accompanied by a certificate.
+\item $C^n(2)$ for $n\le 7$ by a dynamic programme over Walsh sums, $C^6(3)$ by two independent programs, and the
+  resulting leading digits of $S(6)$ and $S(7)$ (Section~\ref{sec:c2}).
+\item The exact distribution of the number of degenerate coordinates of a uniformly random permutation for
+  $n\le5$ (Section~\ref{sec:dist}).
+\item Exact counts of permutations with each dependency matrix for $n\le5$ and Conjecture~\ref{conj:real}
+  characterizing realizable dependency matrices (Section~\ref{sec:dep}).
+\item The basis-independent count $S^*(n)$ for $n\le 4$ (Section~\ref{sec:sstar}) and the status of S-boxes used in practice
+  (Section~\ref{sec:sbox}).
+\end{enumerate}
+We do not solve the general case (Q2); our results are exact values for small $n$ and data for further work.
+
+\section{Preliminaries}
+Let $V=\F_2^n$. A Boolean function $f:V\to\F_2$ \emph{essentially depends} on $x_j$ if
+$f(x)\neq f(x+e_j)$ for some $x$, and \emph{ignores} $x_j$ otherwise; $f$ is \emph{degenerate} if it ignores some
+variable and \emph{balanced} if $|f^{-1}(1)|=2^{n-1}$. Let $\Dg$ be the set of degenerate balanced functions. A tuple
+$(f_1,\dots,f_k)$ is \emph{jointly balanced} if each $v\in\F_2^k$ has exactly $2^{n-k}$ preimages. Let $C^n(k)$ be the
+number of ordered jointly balanced $k$-tuples of degenerate functions ($C^n(0)=1$).
+
+\begin{proposition}[O'Connor {\cite[Thm.~4.1]{oconnor1991}}]\label{prop:ie}
+\begin{equation}\label{eq:ie}
+S(n)=\sum_{k=0}^n(-1)^k\binom nk\,C^n(k)\,\bigl((2^{n-k})!\bigr)^{2^k}.
+\end{equation}
+\end{proposition}
+A jointly balanced $k$-tuple extends to exactly $((2^{n-k})!)^{2^k}$ permutations (choose a bijection from each
+fibre onto the matching set of outputs), and \eqref{eq:ie} is inclusion--exclusion over the set of degenerate
+coordinates; a complete proof is in Appendix~\ref{app:proofs}.
+
+\begin{lemma}\label{lem:xor}
+$(f_1,\dots,f_k)$ is jointly balanced iff $\bigoplus_{i\in I}f_i$ is balanced for every nonempty $I\subseteq[k]$.
+\end{lemma}
+This is the standard Fourier characterization (Appendix~\ref{app:proofs}). Note that
+\[|\Dg|=C^n(1)=\sum_{m=1}^{n-1}(-1)^{m+1}\binom nm\binom{2^{n-m}}{2^{n-m-1}}.\]
+
+\section{Algorithm A: degenerate rows, orbits and triangles}\label{sec:algA}
+We compute $C^5(k)$ for $k\le5$ by enumerating tuples of elements of $\Dg$ ($|\Dg|=63700$ for $n=5$).
+
+\paragraph{Orbit reduction.} The group $H=\{x\mapsto P_\pi x\oplus c\}$ of order $2^n n!$, together with
+complementing individual coordinates, acts on jointly balanced tuples of degenerate functions. We choose
+representatives $a$ of the orbits of $H\times\mathbb{Z}_2$ on $\Dg$ (58 orbits for $n=5$) and, for each $a$,
+representatives $b$ of the orbits of the stabiliser of $\{a,a\oplus1\}$ on the functions $f$ with $(a,f)$ jointly
+balanced. For $n=5$ this gives $122\,536$ prefixes $(a,b)$ with integer weights $w(a,b)$ (orbit sizes), and
+$C^n(k)=\sum w(a,b)\,N_k(a,b)$ where $N_k(a,b)$ counts the completions of the prefix. As a check, $\sum w(a,b)=C^5(2)$.
+
+\paragraph{Triangles.} By Lemma~\ref{lem:xor}, for a fixed prefix $(a,b)$ with $U=\{0,a,b,a\oplus b\}$, the
+remaining coordinates must lie in $L=\{f\in\Dg: f\oplus s\text{ balanced }\forall s\in U\}$; two of them must form an
+\emph{edge} ($f\oplus g\oplus s$ balanced $\forall s\in U$) and three of them a \emph{good triangle}
+($f\oplus g\oplus h\oplus s$ balanced $\forall s\in U$). All conditions are invariant under complementing any function
+and symmetric in the order. With $L'=\{f\in L: f(0)=0\}$, $m=|L'|$, $e$ the number of edges and $t$ the number of
+good triangles in $L'$,
+\[N_3(a,b)=2m,\qquad N_4(a,b)=8e,\qquad N_5(a,b)=48t .\]
+Edges are stored as bitsets and triangles are counted by intersecting bitset rows. A CPU implementation (numba)
+takes about 28 minutes with 16 threads and a GPU implementation (CUDA via CuPy) about 65 seconds on an
+RTX~5070~Ti; the two give identical totals for every $k$ and agree prefix by prefix on several hundred randomly
+chosen prefixes. Proofs of all steps are in Appendix~\ref{app:proofs}.
+
+\section{Algorithm B: an independent computation}\label{sec:algB}
+Algorithm B was written separately, without access to Algorithm A, starting from the problem statement. It uses
+inclusion--exclusion over sets $E\subseteq[n]\times[n]$ of pairs ``$f_k$ ignores $x_j$'':
+$S(n)=\sum_E(-1)^{|E|}\nu(E)$, where $\nu(E)$ is the number of permutations satisfying all constraints in $E$.
+Sets $E$ are grouped into $3237$ classes under row and column permutations (classes violating a Hall-type
+necessary condition contribute $0$); unconstrained rows are factored out as in Proposition~\ref{prop:ie}, and the
+remaining count is computed by splitting the input space along one variable and matching the two halves'
+histograms (meet in the middle), or by convolving local histograms when several variables are unconstrained.
+Algorithm B reproduces $S(2),S(3),S(4)$; its class values were checked against an enumeration of all permutations
+for $n=3$ and against a direct enumeration of the constrained functions for every class at $n=4$.
+
+\section{\texorpdfstring{Results for $n\le 5$}{Results for n <= 5}}\label{sec:results}
+\begin{theorem}\label{thm:main}
+\[\begin{array}{r|l}
+k & C^5(k)\\\hline
+1 & 63\,700\\
+2 & 1\,277\,145\,000\\
+3 & 5\,088\,826\,059\,360\\
+4 & 3\,450\,892\,322\,434\,560\\
+5 & 630\,999\,279\,088\,619\,520
+\end{array}\qquad
+S(5)=262\,991\,443\,122\,826\,122\,033\,804\,556\,173\,127\,680 .\]
+\end{theorem}
+Thus $S(5)/32! = 0.99947025\ldots$: all but about one in $1888$ permutations of $\F_2^5$ are nondegenerate.
+For $n=2,3,4$ both algorithms give the known values of $S(n)$, with
+$(C^n(k))_k=(4,8)$, $(12,120,768)$ and $(252,\,31000,\,1687296,\,37804032)$.
+
+\paragraph{Verification.}
+(i) Algorithms A and B agree on $S(5)$; moreover each $C^5(k)$ can be reassembled from the class values of
+Algorithm B as $\binom 5r C^5(r)=\sum \mathrm{mult}(E)\,(-1)^{|E|+r}M(E)$ over classes with exactly $r$ constrained
+rows, and all five agree. (ii) $C^5(1)$ and $C^5(2)$ also follow from the formula of Section~\ref{sec:c2}.
+(iii) $S(5)$ is divisible by $5!\,2^5$, the $C^5(k)$ satisfy O'Connor's upper bounds \cite[Thm.~4.2]{oconnor1997},
+and $S(5)$ lies between the Bonferroni bounds obtained from $C^5(1),C^5(2)$. (iv) The certificate lists, for each of
+the $122\,536$ prefixes, $(a,b,w,m,e,t)$; summing it gives $S(5)$, and a pure-Python script re-counts any line from
+the definitions (eight lines, drawn at random among those with the smallest $m$, were re-counted, including the
+weights as orbit sizes; the sum also uses $C^5(1)=|\Dg|$). (v) A Monte Carlo test
+at $n=4$ agrees with $S(4)/16!$.
+
+\section{\texorpdfstring{$C^n(2)$, $C^6(3)$ and leading digits of $S(6)$, $S(7)$}{C(n,2), C(6,3) and leading digits of S(6), S(7)}}\label{sec:c2}
+For $k=2$ we avoid enumerating functions. By inclusion--exclusion over the sets $J_1,J_2$ of ignored variables,
+$C^n(2)=\sum_{J_1,J_2\ne\emptyset}(-1)^{|J_1|+|J_2|}B(J_1,J_2)$, where $B$ counts pairs with $f_i$ ignoring $J_i$ and
+$f_1,f_2,f_1\oplus f_2$ balanced. Writing the variables seen by both functions as $c$ and summing out the private
+variables gives Walsh sums $W_i(c)$ with binomial multiplicities, and the three balance conditions become
+$\sum W_1=\sum W_2=\sum W_1W_2=0$; a dynamic programme over $c$ with state $(\sum W_1,\sum W_2,\sum W_1W_2)$ counts
+$B$ in time polynomial in $2^n$. An independent program using a different inner recursion agrees for $n\le7$ and
+reproduces $n\le4$ by brute force.
+\begin{align*}
+C^6(1)&=3\,606\,290\,612,\\
+C^6(2)&=2\,786\,452\,083\,993\,019\,880,\\
+C^6(3)&=187\,770\,206\,225\,230\,020\,626\,622\,240,\\
+C^7(1)&=12\,828\,368\,973\,975\,893\,660,\\
+C^7(2)&=24\,627\,833\,865\,335\,104\,239\,904\,574\,155\,922\,651\,736.
+\end{align*}
+$C^6(3)$ was obtained by two independent programs, both using inclusion--exclusion over $(J_1,J_2,J_3)$ but
+different inner counting (block factorization along the variables seen by all three functions with row fixing,
+versus slicing with a per-cell subset-sum recursion); both reproduce $C^4(3)$ and $C^5(3)$ class by class.
+Truncating the sum \eqref{eq:ie} after the term $k=K$ gives an upper bound for even $K$ and a lower bound for odd
+$K$ (Bonferroni inequalities).
+With $k\le3$ for $n=6$ and $k\le2$ for $n=7$ the bounds share the first $25$ of the $90$ digits of $S(6)$ and the first $35$ of the $216$ digits of $S(7)$:
+\begin{align*}
+S(6)&=1268869306877335952292678\ldots,\\
+S(7)&=38562048236258042028989352132525181\ldots.
+\end{align*}
+
+\section{The number of degenerate coordinates}\label{sec:dist}
+The number $E_m$ of permutations with exactly $m$ degenerate coordinates is
+\[E_m=\sum_{k\ge m}(-1)^{k-m}\binom km\binom nk\, C^n(k)\,\bigl((2^{n-k})!\bigr)^{2^k}.\]
+As fractions of $(2^n)!$:
+\begin{center}
+{\small\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{c|cccccc}
+$n\backslash m$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
+3 & 0.60952 & 0.28571 & 0.085714 & 0.019048 & & \\
+4 & 0.92455 & $7.2663\times10^{-2}$ & $2.7125\times10^{-3}$ & $7.5352\times10^{-5}$ & $1.8068\times10^{-6}$ & \\
+5 & 0.99947 & $5.2962\times10^{-4}$ & $1.2821\times10^{-7}$ & $2.1271\times10^{-11}$ & $4.2854\times10^{-15}$ & $2.3980\times10^{-18}$
+\end{tabular}}
+\end{center}
+If the coordinates were degenerate independently with a common probability $p$, then $E_1/E_0=n\,p/(1-p)$ and
+$E_2/E_1=\tfrac{n-1}{2}\,p/(1-p)$. At $n=5$, the value of $p/(1-p)$ determined from $E_1/E_0$ predicts
+$E_2/E_1=2.12\times10^{-4}$, whereas the true value is $2.42\times10^{-4}$, i.e.\ $1.14$ times larger; degeneracies of
+different coordinates are positively correlated.
+
+\section{Dependency matrices}\label{sec:dep}
+The \emph{dependency matrix} of $F$ is $M\in\{0,1\}^{n\times n}$ with $M_{kj}=1$ iff $f_k$ essentially depends on $x_j$.
+Möbius inversion of the class values $\nu(E)$ of Algorithm B (computed modulo four primes and recombined) gives the
+exact number of permutations with each dependency matrix for $n\le5$; the totals equal $(2^n)!$ and the all-ones
+matrix gives $S(n)$. (These counts come from the class values of Algorithm B and one inversion program; for $n=3$ they
+were also checked against all $8!$ permutations.) We say $M$ satisfies (H) if every set of $r$ rows has ones in at least $r$ columns, and (L) if
+the rows with one or two ones are linearly independent as vectors $e_a$ or $e_a+e_b$ over $\F_2$.
+
+\begin{proposition}\label{prop:nec}
+The dependency matrix of every permutation satisfies (H) and (L).
+\end{proposition}
+\begin{proof}
+If $r$ coordinates depend on fewer than $r$ variables, they take fewer than $2^r$ values, contradicting
+bijectivity. A balanced function essentially depending on exactly $\{x_a\}$ or $\{x_a,x_b\}$ equals $x_a+c$ or
+$x_a+x_b+c$ (the only balanced functions of two variables depending on both are affine). If the corresponding
+vectors are linearly dependent, a nonzero sum of those coordinates is constant, so $F$ is not injective.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{c|cc|cc}
+$n$ & classes with (H) & realizable classes & matrices with (H) & realizable matrices\\\hline
+2 & 3 & 2 & 7 & 6\\
+3 & 15 & 11 & 247 & 205\\
+4 & 149 & 120 & 37\,823 & 32\,969\\
+5 & 3\,237 & 2\,813 & 23\,191\,071 & 21\,319\,031
+\end{tabular}
+\end{center}
+(Classes are up to row and column permutations.) For every $n\le5$ the realizable matrices are exactly those
+satisfying (H) and (L). Call a set $R$ of rows \emph{tight} if the rows in $R$ have ones in exactly $|R|$ columns;
+then the corresponding coordinates form a permutation of those variables, so a matrix with a non-realizable tight block
+is not realizable. For each $n=2,\dots,5$ there is exactly one class of non-realizable matrices satisfying (H) all of
+whose proper tight blocks are realizable: the incidence matrix of the $n$-cycle (each row has two ones; columns as
+vertices and rows as edges form a cycle; for $n=2$ a double edge).
+
+\begin{conjecture}\label{conj:real}
+For every $n$, a matrix $M\in\{0,1\}^{n\times n}$ is the dependency matrix of a permutation of $\F_2^n$ iff it
+satisfies (H) and (L).
+\end{conjecture}
+Pankratova \cite{pankratova2015,pankratova2016} solved the existence problem for invertible vectorial Boolean
+functions in which every coordinate depends on exactly $k$ variables: for $m=n$ such permutations exist for
+$3\le k\le n$ and not for $k=2$, the case $k=1$ being trivial. The case $k=2$ is consistent with (L), since $n$ rows
+with two ones each always contain a cycle.
+Bijective Boolean networks whose coordinates all have at most two inputs are affine \cite{aracena2025}.
+Conjecture~\ref{conj:real} concerns arbitrary dependency patterns rather than a prescribed number of variables per
+coordinate; we are not aware of a characterization of realizable dependency matrices in the literature.
+
+\section{The basis-independent version}\label{sec:sstar}
+Let $S^*(n)$ be the number of permutations such that every nonzero component $v\cdot F$ ($v\ne0$) essentially depends
+on all variables. Inclusion--exclusion over the set of degenerate components, grouped by the subspace they span and
+weighted by the Möbius function of the subspace lattice, reduces $S^*(n)$ to an enumeration of the same tuples as in
+Algorithm A, recording which XOR combinations are degenerate. An independent program enumerates normal forms
+under the output affine group $AGL(n,2)$. Both give
+\[S^*(2)=0,\qquad S^*(3)=13\,440,\qquad S^*(4)=15\,602\,985\,861\,120\ (\approx 0.7457\cdot 16!).\]
+\begin{remark}
+The first method also gives a value of $S^*(5)$ ($\approx 0.99672\cdot32!$), consistent with internal checks,
+divisibility by $|AGL(5,2)|$ and Monte Carlo; it has not been confirmed by an independent implementation and we do
+not claim it.
+\end{remark}
+
+\section{S-boxes used in practice}\label{sec:sbox}
+Our tables (taken from the SageMath library for most S-boxes) were compared mechanically with the tables in the
+primary documents cited below and agree with them.
+\begin{center}
+\begin{tabular}{lccc}
+S-box & $n$ & degenerate coordinates & degenerate components $v\cdot F$\\\hline
+PRESENT \cite{present} & 4 & 0 & 1\\
+GIFT \cite{gift} & 4 & 0 & 1\\
+SKINNY-64 $S_4$ \cite{skinny} & 4 & 2 & 2\\
+Midori $Sb_0$ \cite{midori} & 4 & 1 & 1\\
+Midori $Sb_1$ \cite{midori} & 4 & 0 & 0\\
+Ascon \cite{ascon} & 5 & 2 & 7\\
+Keccak $\chi$ (5-bit) \cite{keccak} & 5 & 5 & 10\\
+AES \cite{aes} & 8 & 0 & 0\\
+SKINNY-128 $S_8$ \cite{skinny} & 8 & 6 & 31\\
+Kuznyechik $\pi$ \cite{rfc7801} & 8 & 0 & 0\\
+Camellia $s_1$ \cite{rfc3713} & 8 & 0 & 0\\
+SM4 \cite{sm4draft} & 8 & 0 & 0
+\end{tabular}
+\end{center}
+Keccak $\chi$, Ascon, SKINNY and Midori $Sb_0$ are not super dependent; this is consistent with their design, in
+which coordinates are computed by
+small circuits depending on few inputs, and diffusion is achieved by the linear layers.
+
+\section{Computational details and reproducibility}\label{sec:repro}
+Code, data, the certificate (file \texttt{certificate\_n5.tsv.gz}, with SHA-256 hash
+\[\text{\small\texttt{34cded5e7063123caf2f7f6ed0966c7559ddb01fd629e59cff4915bee4d7cdcd}}),\]
+and the independent implementations are available at
+\[\text{\url{https://github.com/family36/super-dependent-sbox}}.\] Pure-Python scripts reproduce $S(n)$ for $n\le3$,
+$C^n(1),C^n(2)$ for $n\le7$, re-count certificate lines, and sum the certificate.
+
+\section{Use of AI tools}
+This work was carried out with Claude models (Anthropic: Claude Opus 5.5 and Claude Sonnet 5.5) acting as separate agents. They searched for the problem
+and the literature, designed and implemented Algorithm A and the other programs, wrote this paper, and, in separate
+contexts without access to the generating side's code, wrote the independent implementations (Algorithm B, the
+second programs for $C^n(2)$, $C^6(3)$ and $S^*(4)$) and checked the proofs in Appendix~\ref{app:proofs} against the
+code. The author did not verify the computations or proofs line by line; the correctness of the results rests on the
+agreement of independently written programs, the checks described in Section~\ref{sec:results}, and the published certificate.
+The author takes responsibility for the content.
+
+\section{Open questions}
+(1) The remaining digits of $S(6)$, in particular the terms of \eqref{eq:ie} in which every variable is ignored by
+some coordinate. (2) An algorithm computing $C^n(k)$ in time polynomial in $2^n$ for fixed $k\ge3$, or for all $k$.
+(3) A proof of Conjecture~\ref{conj:real}. (4) An asymptotic expansion of $S(n)/(2^n)!$ beyond O'Connor's leading term
+explaining the positive correlation in Section~\ref{sec:dist}.
+
+\appendix
+\section{Correctness of Algorithm A}\label{app:proofs}
+\paragraph{Proposition~\ref{prop:ie}.} If $G=(f_1,\dots,f_k)$ is jointly balanced, the permutations with first
+coordinates $G$ are obtained by choosing for each $v\in\F_2^k$ a bijection from $G^{-1}(v)$ onto
+$\{y:(y_1,\dots,y_k)=v\}$, both of size $2^{n-k}$; this gives $((2^{n-k})!)^{2^k}$ permutations, and none if $G$ is not
+jointly balanced. With $A_i$ the set of permutations whose $i$-th coordinate is degenerate, inclusion--exclusion and
+the symmetry under permuting output coordinates give \eqref{eq:ie}.
+
+\paragraph{Lemma~\ref{lem:xor}.} With $c(v)=|G^{-1}(v)|$, $\sum_x(-1)^{u\cdot G(x)}=\hat c(u)$; the tuple is jointly
+balanced iff $c$ is constant iff $\hat c(u)=0$ for all $u\ne0$ (Fourier inversion). Every prefix of a jointly balanced
+tuple is jointly balanced, and if $(f_1,\dots,f_{k-1})$ is jointly balanced then $(f_1,\dots,f_k)$ is iff $f_k\oplus s$ is
+balanced for all $s$ in the span of $f_1,\dots,f_{k-1}$.
+
+\paragraph{Orbits.} $h\in H$ acts by $f\mapsto f\circ h^{-1}$; it preserves balance and maps ``ignores $x_j$'' to
+``ignores $x_{\pi(j)}$''; complements preserve both. For $\gamma=(h,\varepsilon)$ the map
+$(f_1,f_2,\dots)\mapsto(h\cdot f_1\oplus\varepsilon,h\cdot f_2,\dots)$ is a bijection between tuples with first
+coordinates $f_1$ and $\gamma\cdot f_1$, so the number of completions is constant on orbits and
+$C^n(k)=\sum_{a}|\Gamma a|\,N_k(a)$ over orbit representatives. Similarly, with
+$K_a=\{(h,\varepsilon_1,\varepsilon_2):h\cdot a\oplus\varepsilon_1=a\}$ acting on second coordinates,
+$N_k(a)=\sum_b|K_ab|\,N_k(a,b)$. The program computes orbits as sets, so the weights are exact orbit sizes; for
+$n=5$ their sum equals $C^5(2)$.
+
+\paragraph{Triangles.} The three conditions in Section~\ref{sec:algA} are exactly Lemma~\ref{lem:xor} for $k=3,4,5$. They are
+invariant under complementing any function (a function is balanced iff its complement is) and symmetric in the
+order. Two functions forming an edge are neither equal nor complementary, since their sum must be balanced.
+Exactly one of $f,f\oplus1$ has $f(0)=0$, so every ordered completion corresponds to a unique set of distinct
+representatives, an order and a complement pattern, giving the factors $2$, $2^2\cdot2!=8$ and $2^3\cdot3!=48$.
+
+\paragraph{The list $\Dg$.} The balanced functions ignoring $x_j$ correspond to choosing $2^{n-2}$ of the $2^{n-1}$
+projections; the union over $j$ without repetition is $\Dg$.
+
+The correspondence between these steps and the code, and exhaustive checks of every step for $n\le4$, are given in
+the repository (\texttt{docs/algorithm\_A\_correctness.md}).
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

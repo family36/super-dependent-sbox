@@ -40,9 +40,9 @@ coordinate function fₖ essentially depends on every input variable xⱼ. Let *
 This repository contains exact computations of S(5) and related quantities, two independent implementations of
 every main number, a certificate for S(5), and scripts to reproduce or spot-check everything.
 
-> **Status.** These results have not yet been peer reviewed. A preprint is in preparation. The computations and
-> proofs were carried out with AI assistance (see [AI use](#ai-use)); every main number was confirmed by at least two
-> independently written programs.
+> **Status.** These results have not been peer reviewed. A manuscript describing them is included in
+> [`paper/main.pdf`](paper/main.pdf). The computations and proofs were carried out with AI assistance (see
+> [AI use](#ai-use)); every main number was confirmed by at least two independently written programs.
 
 ## Background
 - L. O'Connor introduced the problem (*Enumerating Nondegenerate Permutations*, EUROCRYPT '91, LNCS 547, 368–377,
@@ -51,7 +51,11 @@ every main number, a certificate for S(5), and scripts to reproduce or spot-chec
   where **Cⁿ(k)** is the number of ordered k-tuples of degenerate Boolean functions that are jointly balanced, and
   showed S(n)/(2ⁿ)! → 1. In later papers (Cryptologia 17(1), 1993; Discrete Appl. Math. 73, 1997,
   doi:10.1016/0166-218X(95)00117-A) he wrote that finding an exact expression for the Cⁿ(i) "appears to be a hard
-  combinatorial problem".
+  combinatorial problem". (The 1991 paper refers to a 1991 University of Waterloo technical report for an exact but
+  "cumbersome" expression of these coefficients; we could not obtain it.)
+- I. A. Pankratova (Prikl. Diskr. Mat. Prilozh. 8, 2015, doi:10.17223/2226308X/8/14; Minsk 2016) determined for which k
+  there are permutations of 𝔽₂ⁿ all of whose coordinates depend on exactly k variables (none for k = 2), and gave a
+  construction of super dependent permutations.
 - S(3) = 24576 was computed by exhaustive search (Karpova–Pankratova, Prikl. Diskr. Mat. Prilozh. 10, 2017,
   doi:10.17223/2226308X/10/15).
 - The question was posed again as an open problem at the International Olympiad in Cryptography **NSUCRYPTO 2022**
