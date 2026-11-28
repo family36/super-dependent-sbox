@@ -1,5 +1,39 @@
 # Super dependent S-boxes: the number of permutations of F₂ⁿ whose coordinates depend on all input bits
 
+## In plain words
+
+**What is an S-box?** Block ciphers such as AES scramble data by repeating two simple steps many times. One of them
+uses a small lookup table called an *S-box*: it takes a few bits (say 5) and replaces them by other bits according to
+a fixed table. For example, the 4-bit S-box of the cipher PRESENT replaces 0 by C, 1 by 5, 2 by 6, and so on. Every
+output value appears exactly once, so the table can be undone; mathematically it is a *permutation*.
+
+**What does "super dependent" mean?** A good S-box should mix its input thoroughly. A basic requirement, studied since
+the late 1970s, is that **every output bit changes for some change of every input bit**. If some output bit never
+reacts to some input bit, that input's influence is partly lost, which weakens the mixing. An S-box in which every
+output bit depends on every input bit is called *super dependent* (or *nondegenerate*).
+
+**What was the open question?** How many n-bit S-boxes are super dependent? This number, S(n), was studied by
+L. O'Connor in 1991, who wrote down a formula for it but described the numbers it needs as "a hard combinatorial
+problem". The question was posed again as an open problem at the International Olympiad in Cryptography
+NSUCRYPTO in 2022. Exact values were known only up to n = 4 bits.
+
+**What is new here?** We computed the exact number for **5-bit S-boxes**:
+
+> S(5) = 262,991,443,122,826,122,033,804,556,173,127,680
+
+There are about 2.6 × 10³⁵ possible 5-bit S-boxes in total, far too many to check one by one, and 99.947% of them
+(all but about 1 in 1,888) are super dependent. The count was obtained by reformulating the problem cleverly enough
+that a graphics card finishes it in about a minute. We also determined the first 25 of the 90 digits of the 6-bit
+number S(6), the first 35 of the 216 digits of S(7), and several related counts, and we checked which S-boxes of
+well-known ciphers are super dependent (AES and PRESENT are; the 5-bit S-boxes of Keccak/SHA-3 and Ascon are not —
+by design, since they trade this property for speed and compensate elsewhere).
+
+**Why should anyone believe the number?** Every main number was computed twice, by two programs written
+independently using different methods, and the results agree digit for digit. A certificate file lets anyone re-check
+any part of the computation with a short, simple script.
+
+---
+
 A permutation F = (f₁, …, fₙ) of 𝔽₂ⁿ (an n-bit S-box) is **super dependent** (O'Connor: *nondegenerate*) if every
 coordinate function fₖ essentially depends on every input variable xⱼ. Let **S(n)** be the number of such permutations.
 
