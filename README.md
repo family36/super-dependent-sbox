@@ -28,7 +28,7 @@ NSUCRYPTO in 2022. Exact values were known only up to n = 4 bits.
 
 There are about 2.6 × 10³⁵ possible 5-bit S-boxes in total, far too many to check one by one, and 99.947% of them
 (all but about 1 in 1,888) are super dependent. The count was obtained by reformulating the problem cleverly enough
-that a graphics card finishes it in about a minute. We also determined the first 25 of the 90 digits of the 6-bit
+that a graphics card finishes it in about a minute. We also determined the first 31 of the 90 digits of the 6-bit
 number S(6), the first 35 of the 216 digits of S(7), and several related counts, and we checked which S-boxes of
 well-known ciphers are super dependent (AES and PRESENT are; the 5-bit S-boxes of Keccak/SHA-3 and Ascon are not —
 by design, since they trade this property for speed and compensate elsewhere).
@@ -77,10 +77,15 @@ every main number, a certificate for S(5), and scripts to reproduce or spot-chec
 | 3 | 24576 | 0.6095 |
 | 4 | 19344102217728 | 0.92455 |
 | **5** | **262991443122826122033804556173127680** | **0.99947025** |
-| 6 | 1268869306877335952292678… (first 25 of 90 digits) | 0.99999998819 |
+| 6 | 1268869306877335952292678653978… (first 31 of 90 digits) | 0.99999998819 |
 | 7 | 38562048236258042028989352132525181… (first 35 of 216 digits) | 1 − 3.7×10⁻¹⁸ |
 
-S(6) and S(7) digits come from rigorous Bonferroni bounds using the exact Cⁿ(k) below (k ≤ 3 for n = 6, k ≤ 2 for n = 7).
+The S(6) bracket combines Bonferroni inequalities with a conditional bound on the probability that the fourth
+coordinate is degenerate given that the first three are degenerate. The resulting 31-digit certificate uses the
+exact C⁶(3) below, which two independent implementations confirmed. For S(7), the first two Bonferroni truncations certify the digits shown.
+
+The manuscript also gives a second-order expansion for the probability of a degenerate permutation, with explicit
+remainder bounds, and corrects the relative-error rate printed by O'Connor in 1993 and 1997.
 
 ### Cⁿ(k)
 | n \ k | 1 | 2 | 3 | 4 | 5 |
@@ -99,10 +104,21 @@ S(6) and S(7) digits come from rigorous Bonferroni bounds using the exact Cⁿ(k
 - **Dependency matrices.** For n ≤ 5, the exact number of permutations with every prescribed dependency matrix
   (`data/dependency_matrices_n*.json`). Realizable matrices (up to row/column permutations): n = 2: 2 of 3 Hall
   matrices, n = 3: 11/15, n = 4: 120/149, n = 5: 2813/3237.
-  **Conjecture** (verified for all n ≤ 5): a 0/1 matrix is the dependency matrix of some permutation iff
+  **Original conjecture (now refuted)** (verified for all n ≤ 5): a 0/1 matrix is the dependency matrix of some permutation iff
   (H) every r rows depend on ≥ r variables in total and (L) the rows with one or two dependencies are linearly
-  independent as vectors eₐ / eₐ + e_b over 𝔽₂. Necessity is elementary; sufficiency is open.
-- **Basis-free version** S*(n) (every nonzero component v·F depends on all variables): S*(2) = 0, S*(3) = 13440,
+  independent as vectors eₐ / eₐ + e_b over 𝔽₂. Necessity is elementary.
+
+  **Correction (2026-11-29).** The conjecture is false at n = 6. Exactly 7 of the 164455 classes
+  satisfying (H) and (L) at n = 6 are unrealizable.
+  The Fano plane incidence matrix is unrealizable at n = 7. The conjecture holds for matrices
+  of corank at most 1 (rank over 𝔽₂ at least n − 1), as proved in the forthcoming second paper,
+  *Exact interaction graphs of bijective Boolean networks over F₂* (in preparation),
+  which also presents the counterexamples, with hand proofs and certificates for the seven classes.
+- **Output-basis-free version** S*(n) counts permutations for which every nonzero component
+  v·F depends on all variables, a condition independent of the choice of output basis.
+  Equivalently, for every input direction eⱼ, the differences F(x) + F(x + eⱼ) span 𝔽₂ⁿ
+  as x varies, with the input directions eⱼ still distinguished.
+  S*(2) = 0, S*(3) = 13440,
   S*(4) = 15602985861120 (two independent implementations). S*(5) = 262267822440298786727221756963061760
   (one implementation with internal consistency checks; **not yet independently confirmed**).
 - **S-boxes used in practice** (`data/sbox_table.json`). Tables checked against the primary sources: PRESENT, GIFT,
@@ -150,10 +166,22 @@ print(sum((-1)**r*comb(5,r)*D[r]*factorial(1<<(5-r))**(1<<r) for r in range(6)))
 redistributed here.
 
 ## AI use
-The search for the problem, the literature study, the algorithms, the code, the independent re-implementations and the
-verification were carried out with Claude (Anthropic) models acting as separate agents (generation and verification in
+Claude (Anthropic) models handled the original problem search, literature study, algorithms, code, independent
+re-implementations and verification as separate agents (generation and verification in
 separate contexts). The human author did not verify the computations or proofs line by line; correctness rests on the
 agreement of independently written implementations and on the checks listed above.
 
+Claude derived and separately reviewed the conditional bound. An isolated Codex (gpt-6.2-astra) review checked
+the proof and recomputed the S(6) bracket. Codex (gpt-6.2-astra) produced the second-order result, and an
+independent Claude skeptic verified it.
+
 ## License
 Code: MIT License. Data, results and documentation: CC BY 4.0. Copyright (c) 2026 Keita Yamamoto. See `LICENSE`.
+
+## Version 1.1, 2026-11-29
+
+- Added the refutation note for the dependency-matrix conjecture.
+- Described S* as independent of the output basis.
+- Certified the first 31 digits of S(6).
+- Added second-order asymptotics with explicit remainder bounds.
+- Corrected O'Connor's printed relative-error rate.

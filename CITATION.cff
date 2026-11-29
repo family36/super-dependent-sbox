@@ -1,10 +1,10 @@
-cff-version: 1.2.0
+cff-version: "1.1"
 message: "If you use these results or this software, please cite it as below."
 title: "Super dependent S-boxes: exact number of 5-bit permutations whose coordinates depend on all input bits"
 authors:
   - family-names: Yamamoto
     given-names: Keita
-version: "1.0"
+version: "1.1"
 date-released: "2026-11-28"
 repository-code: "https://github.com/family36/super-dependent-sbox"
 license: [MIT, CC-BY-4.0]

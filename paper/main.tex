@@ -8,6 +8,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
@@ -37,12 +38,13 @@ Cryptography NSUCRYPTO~2022, where $S(4)=19\,344\,102\,217\,728$ was obtained. W
 S(5) = 262\,991\,443\,122\,826\,122\,033\,804\,556\,173\,127\,680 ,
 \]
 confirmed by two independently written programs based on different decompositions, together with a
-certificate that can be spot-checked by a short script. We also compute $C^6(1),C^6(2),C^6(3)$ and
-$C^7(1),C^7(2)$, which determine the first $25$ of the $90$ digits of $S(6)$ and the first $35$ of the $216$
-digits of $S(7)$; the exact distribution of the number of degenerate coordinates for $n\le 5$; the number of
-permutations with every prescribed dependency matrix for $n\le 5$, which suggests a simple characterization of
-the realizable dependency matrices; the basis-independent analogue for $n\le4$; and the status of S-boxes used
-in practice.
+certificate that can be spot-checked by a short script. A conditional entropy bound and the exact counts
+through $C^6(3)$ determine the first $31$ of the $90$ digits of $S(6)$. The counts through $C^7(2)$ determine
+the first $35$ of the $216$ digits of $S(7)$. We prove a second-order expansion for $1-S(n)/(2^n)!$ with
+explicit remainder bounds and identify a correction to O'Connor's printed relative-error rate. We also give
+the exact distribution of the number of degenerate coordinates and the counts for each prescribed dependency
+matrix for $n\le5$, the output-basis-free count for $n\le4$, and the status of S-boxes used in practice.
+The dependency-matrix counts suggested a conjecture now refuted at $n=6$.
 \end{abstract}
 
 \section{Introduction}
@@ -77,15 +79,18 @@ been published.
 \item All $C^5(k)$ and $S(5)$ (Theorem~\ref{thm:main}), computed by two independent algorithms (Sections~\ref{sec:algA}--\ref{sec:algB})
   and accompanied by a certificate.
 \item $C^n(2)$ for $n\le 7$ by a dynamic programme over Walsh sums, $C^6(3)$ by two independent programs, and the
-  resulting leading digits of $S(6)$ and $S(7)$ (Section~\ref{sec:c2}).
+  exact coefficients for the leading-digit bounds (Section~\ref{sec:c2}). A conditional entropy bound certifies
+  $31$ leading digits of $S(6)$ (Section~\ref{sec:conditional}).
+\item A second-order expansion of the failure probability with explicit remainder bounds
+  (Section~\ref{sec:asymptotics}).
 \item The exact distribution of the number of degenerate coordinates of a uniformly random permutation for
   $n\le5$ (Section~\ref{sec:dist}).
-\item Exact counts of permutations with each dependency matrix for $n\le5$ and Conjecture~\ref{conj:real}
-  characterizing realizable dependency matrices (Section~\ref{sec:dep}).
-\item The basis-independent count $S^*(n)$ for $n\le 4$ (Section~\ref{sec:sstar}) and the status of S-boxes used in practice
+\item Exact counts of permutations with each dependency matrix for $n\le5$ and the original
+  realizability conjecture (Conjecture~\ref{conj:real}, now refuted in Section~\ref{sec:dep}).
+\item The output-basis-free count $S^*(n)$ for $n\le 4$ (Section~\ref{sec:sstar}) and the status of S-boxes used in practice
   (Section~\ref{sec:sbox}).
 \end{enumerate}
-We do not solve the general case (Q2); our results are exact values for small $n$ and data for further work.
+The exact enumeration for arbitrary $n$ (Q2) remains open.
 
 \section{Preliminaries}
 Let $V=\F_2^n$. A Boolean function $f:V\to\F_2$ \emph{essentially depends} on $x_j$ if
@@ -169,7 +174,7 @@ the definitions (eight lines, drawn at random among those with the smallest $m$,
 weights as orbit sizes; the sum also uses $C^5(1)=|\Dg|$). (v) A Monte Carlo test
 at $n=4$ agrees with $S(4)/16!$.
 
-\section{\texorpdfstring{$C^n(2)$, $C^6(3)$ and leading digits of $S(6)$, $S(7)$}{C(n,2), C(6,3) and leading digits of S(6), S(7)}}\label{sec:c2}
+\section{\texorpdfstring{$C^n(2)$, $C^6(3)$ and leading digits of $S(7)$}{C(n,2), C(6,3) and leading digits of S(7)}}\label{sec:c2}
 For $k=2$ we avoid enumerating functions. By inclusion--exclusion over the sets $J_1,J_2$ of ignored variables,
 $C^n(2)=\sum_{J_1,J_2\ne\emptyset}(-1)^{|J_1|+|J_2|}B(J_1,J_2)$, where $B$ counts pairs with $f_i$ ignoring $J_i$ and
 $f_1,f_2,f_1\oplus f_2$ balanced. Writing the variables seen by both functions as $c$ and summing out the private
@@ -187,13 +192,272 @@ C^7(2)&=24\,627\,833\,865\,335\,104\,239\,904\,574\,155\,922\,651\,736.
 $C^6(3)$ was obtained by two independent programs, both using inclusion--exclusion over $(J_1,J_2,J_3)$ but
 different inner counting (block factorization along the variables seen by all three functions with row fixing,
 versus slicing with a per-cell subset-sum recursion); both reproduce $C^4(3)$ and $C^5(3)$ class by class.
-Truncating the sum \eqref{eq:ie} after the term $k=K$ gives an upper bound for even $K$ and a lower bound for odd
-$K$ (Bonferroni inequalities).
-With $k\le3$ for $n=6$ and $k\le2$ for $n=7$ the bounds share the first $25$ of the $90$ digits of $S(6)$ and the first $35$ of the $216$ digits of $S(7)$:
-\begin{align*}
-S(6)&=1268869306877335952292678\ldots,\\
-S(7)&=38562048236258042028989352132525181\ldots.
-\end{align*}
+Truncating \eqref{eq:ie} at $k=s$ gives an upper bound for even $s$ and a lower bound for odd $s$
+by the Bonferroni inequalities. For $n=7$, the truncations at $s=1$ and $s=2$ give the first $35$ digits
+shown in Table~\ref{tab:counts}.
+
+\section{\texorpdfstring{A conditional bound and 31 digits of $S(6)$}{A conditional bound and 31 digits of S(6)}}\label{sec:conditional}
+
+\begin{lemma}\label{lem:conditional}
+Let $n\ge2$, $2\le k\le n$, $m=2^{n-k}$ and $r=2^{k-1}$. Let $G$ be a jointly balanced
+$(k-1)$-tuple with cells $V_1,\dots,V_r$ of size $2m$. Say that $f$ halves a cell if it takes value
+$1$ at exactly $m$ points of the cell. For any $j$, at most $\binom{2m}{m}^{r/2}$ functions $f$
+halve every cell and ignore $x_j$. Equivalently, a uniform function among the
+$\binom{2m}{m}^{r}$ functions halving every cell ignores $x_j$ with probability at most
+$\binom{2m}{m}^{-r/2}$.
+\end{lemma}
+\begin{proof}
+The pairs $\{x,x+e_j\}$ form a perfect matching $\mathcal M$. A function ignoring $x_j$ is specified by
+the subset $X\subseteq\mathcal M$ of pairs on which it takes value $1$. Let $L_i$ be the pairs contained in
+$V_i$ (loops), and $C_i$ the pairs with exactly one point in $V_i$ (crossing pairs). Write
+$\ell_i=|L_i|$ and $c_i=|C_i|$. Then $2\ell_i+c_i=2m$, and every crossing pair belongs to exactly two of
+the $C_i$. The halving condition in cell $i$ is
+\begin{equation}\label{eq:halving}
+2|X\cap L_i|+|X\cap C_i|=m.
+\end{equation}
+
+Let $\mathcal X$ be the family of subsets satisfying \eqref{eq:halving} in every cell. If it is empty,
+the bound holds. Otherwise take $X$ uniform on $\mathcal X$, so its entropy is
+$H(X)=\log|\mathcal X|$, with natural logarithms. Write $Y_i=X\cap L_i$,
+$Y=(Y_1,\dots,Y_r)$ and let $Z$ be the crossing pairs in $X$. For each $z$ in the support of $Z$,
+put $b_i(z)=|z\cap C_i|$. Given $Z=z$, the loop choices form a product set by \eqref{eq:halving}.
+In cell $i$ one must choose exactly $(m-b_i(z))/2$ loops from $L_i$. The conditional distribution
+is uniform on this product set, so
+\[
+H(Y\mid Z=z)=\sum_i g_i(b_i(z)),
+\qquad
+g_i(b)=\log\binom{\ell_i}{(m-b)/2},
+\]
+where $g_i$ is evaluated only at admissible counts. In particular,
+$H(Y\mid Z)=\sum_i\mathbb E[g_i(b_i(Z))]$.
+
+Write $Z_{C_i}$ for the restriction of the crossing-pair indicators to $C_i$.
+Order the crossing pairs as $u_1,u_2,\dots$ and denote their indicators by $Z_{u_t}$.
+The chain rule and the fact that conditioning reduces entropy give
+\[
+H(Z_{C_i})
+=\sum_{u_t\in C_i} H(Z_{u_t}\mid Z_{u_s}:s<t,\ u_s\in C_i)
+\ \ge\ \sum_{u_t\in C_i} H(Z_{u_t}\mid Z_{u_s}:s<t).
+\]
+Summing over $i$ counts each crossing pair twice. By the chain rule for $Z$, this yields
+$H(Z)\le \tfrac12\sum_i H(Z_{C_i})$, the crossing-pair case of Shearer's inequality.
+Consequently,
+\[
+H(X)=H(Z)+H(Y\mid Z)
+\le \sum_i\left(\tfrac12 H(Z_{C_i})+\mathbb E[g_i(b_i(Z))]\right).
+\]
+
+Let $\mathcal A_i$ consist of the subsets $z_i\subseteq C_i$ for which
+$(m-|z_i|)/2$ is an integer between $0$ and $\ell_i$. The law of $Z_{C_i}$ is supported
+on $\mathcal A_i$. Gibbs' inequality gives $H(U)+\mathbb E[\phi(U)]\le
+\log \sum_{u\in A}e^{\phi(u)}$ for a random variable $U$ supported on a finite set $A$.
+This follows from nonnegativity of relative entropy with respect to the distribution proportional to
+$e^{\phi(u)}$.
+Applying it with $\phi(z_i)=2g_i(|z_i|)$ and grouping by the number $a$ of selected loops gives
+\[
+\tfrac12 H(Z_{C_i})+\mathbb E[g_i(b_i(Z))]
+\le \tfrac12\log\!\sum_{z_i\in\mathcal A_i}\binom{\ell_i}{(m-|z_i|)/2}^{\!2}
+=\tfrac12\log\!\sum_a\binom{\ell_i}{a}^{\!2}\binom{c_i}{m-2a}.
+\]
+Here and below a binomial coefficient vanishes if its lower index is outside its range.
+Choosing $m$ points from two disjoint $\ell_i$-sets and a $c_i$-set gives
+\[
+\binom{2m}{m}=\sum_{a,a'}\binom{\ell_i}{a}\binom{\ell_i}{a'}\binom{c_i}{m-a-a'}.
+\]
+The preceding sum inside the logarithm consists of the diagonal terms $a=a'$ of this nonnegative sum.
+Hence $H(X)\le(r/2)\log\binom{2m}{m}$. Exponentiating gives the count, and dividing by
+$\binom{2m}{m}^r$ gives the probability.
+\end{proof}
+
+The count is attained when the cells are paired and all matching edges incident to a cell connect it
+to its partner. Each pair of cells then permits exactly $\binom{2m}{m}$ choices of the matching edges
+on which $f=1$.
+
+\begin{corollary}\label{cor:conditional}
+For a uniform permutation of $\F_2^n$, let $p_k$ be the probability that its first $k$ coordinates
+are all degenerate. Then
+\[
+p_k=\frac{C^n(k)\bigl((2^{n-k})!\bigr)^{2^k}}{(2^n)!},
+\qquad
+p_k\le n\binom{2m}{m}^{-2^{k-2}}p_{k-1}
+\quad (2\le k\le n,\ m=2^{n-k}).
+\]
+\end{corollary}
+\begin{proof}
+The exact expression follows from the completion count in Proposition~\ref{prop:ie}.
+Given the first $k-1$ coordinates $G$, every function halving its cells is an admissible next
+coordinate and has the same number of permutation completions. The conditional law of the next
+coordinate is thus uniform over those functions. By Lemma~\ref{lem:conditional} and the union
+bound over $j$, the conditional probability that it is degenerate is at most
+$n\binom{2m}{m}^{-2^{k-2}}$. Averaging on the event that all first $k-1$ coordinates are
+degenerate gives the inequality.
+\end{proof}
+
+For $n=6$ put $T=1-6p_1+15p_2-20p_3$. Bonferroni and Corollary~\ref{cor:conditional}
+at $k=4$ give
+\[
+T\le \frac{S(6)}{64!}\le T+15p_4\le T+15\cdot6\cdot70^{-4}p_3.
+\]
+Using the counts in Section~\ref{sec:c2}, multiplying by $64!$ and taking the floor of the
+upper bound give the integer bracket
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Lower & {\footnotesize\texttt{126886930687733595229267865397838654713346066367011451253940316132163515339243520000000000}}\\
+Upper & {\footnotesize\texttt{126886930687733595229267865397843571045538675524002892693928893747533414572822102016000000}}
+\end{tabular}
+\end{center}
+Both endpoints have $90$ digits and agree through the first $31$. This certificate is conditional
+on the computed exact value of $C^6(3)$, confirmed by the two independent implementations described
+in Section~\ref{sec:c2}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact counts and certified leading digits of $S(n)$.}
+\label{tab:counts}
+\begin{tabular}{rll}
+\toprule
+$n$ & $S(n)$ & Digits given \\
+\midrule
+2 & $0$ & all \\
+3 & $24\,576$ & all \\
+4 & $19\,344\,102\,217\,728$ & all \\
+5 & $262\,991\,443\,122\,826\,122\,033\,804\,556\,173\,127\,680$ & all \\
+6 & $1268869306877335952292678653978\ldots$ & 31 of 90 \\
+7 & $38562048236258042028989352132525181\ldots$ & 35 of 216 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Second-order asymptotics}\label{sec:asymptotics}
+
+\begin{theorem}\label{thm:second-order}
+For $n\ge1$, let $K=2^n$ and $P_n=1-S(n)/K!$. Write $B(L)=\binom{L}{L/2}$ for positive
+even $L$, and define $q_t=B(K/2^t)/B(K)$ for $0\le t<n$ and $q_t=0$ for $t\ge n$.
+Set $A_t=n\binom nt q_t$ and $H_n=\binom n2 n^2/B(K)$. Then
+\begin{equation}\label{eq:second-order}
+P_n=A_1-A_2+R,\qquad A_3-A_4-H_n\le R\le A_3.
+\end{equation}
+As $n\to\infty$,
+\[
+R\sim A_3\sim 2^{3/2}n\binom n3\,2^{-7K/8}.
+\]
+\end{theorem}
+\begin{proof}
+A specified output is uniform over the $B(K)$ balanced truth tables, each with
+$((K/2)!)^2$ permutation completions. Ignoring $t$ specified inputs requires the table to
+be constant on the cosets of their coordinate subspace. For $t<n$, balance means selecting half of
+the $K/2^t$ cosets on which to take value $1$, giving probability $q_t$. For $t=n$ the table
+would be constant, so the probability is zero. Inclusion--exclusion over the inputs gives
+\[
+np_1=\sum_{t=1}^{n-1}(-1)^{t+1} A_t,\qquad
+A_1-A_2+A_3-A_4\le np_1\le A_1-A_2+A_3,
+\]
+using the third and fourth Bonferroni bounds with nonexistent terms set to zero.
+
+For $n\ge2$, given the first truth table, the second is uniform over the $B(K/2)^2$ tables
+halving both level sets, since each has $((K/4)!)^4$ permutation completions.
+For each specified input $j$ there are only $B(K/2)$ globally balanced tables ignoring $x_j$,
+so the conditional probability of ignoring $x_j$ is at most $1/B(K/2)$. A union bound over
+the inputs of each output gives
+\[
+p_2\le \frac{np_1}{B(K/2)}\le \frac{n^2q_1}{B(K/2)}=\frac{n^2}{B(K)}.
+\]
+Bonferroni over the outputs now gives $0\le np_1-P_n\le\binom n2 p_2\le H_n$.
+Combining the two bounds proves \eqref{eq:second-order}. At $n=2,3$ the one-output
+bounds are exact because $A_3=A_4=0$. At $n=1$ the only output is always nondegenerate,
+and $P_1$, $A_t$ for $t\ge1$, and $H_1$ all vanish.
+
+Stirling's formula gives $B(L)=2^L\sqrt{2/(\pi L)}(1-1/(4L)+O(L^{-2}))$. For each fixed $t$,
+\begin{equation}\label{eq:qt-asymptotic}
+q_t=2^{t/2}2^{-(1-2^{-t})K}
+\left(1-\frac{2^t-1}{4K}+O_t(K^{-2})\right).
+\end{equation}
+In particular, $q_1\sim\sqrt{2}\,2^{-K/2}$, $q_2\sim 2\,2^{-3K/4}$ and
+$q_3\sim 2^{3/2}2^{-7K/8}$. The ratios $A_4/A_3=O(n2^{-K/16})$ and
+$H_n/A_3=O(\sqrt K\,2^{-K/8})$ tend to zero, so \eqref{eq:second-order} gives $R\sim A_3$.
+The ratios $A_3/A_2=O(n2^{-K/8})$ and $A_2/A_1=O(n2^{-K/4})$ give the ordering of the
+preceding terms.
+\end{proof}
+
+The coefficient $n\binom n3$ counts triples of ignored inputs within a single output. The combined
+correction from distinct outputs is at most $H_n$. The exact binomial ratios matter on these scales.
+Replacing $q_1$ by its leading Stirling equivalent alone creates an error of order $A_1/K$, which
+exceeds $A_2$ asymptotically. At $n=5$ the lower bound in \eqref{eq:second-order} reduces to the
+trivial bound $R\ge0$, since $A_3-A_4-H_n=(300-50-250)/B(32)=0$.
+
+\paragraph{Numerical values.}
+For an approximation $a$, we use the signed relative error $(P_n-a)/P_n$, so the two-term
+error is $R/P_n$ and is eventually positive.
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$n$ & $P_n$ & Relative error of $A_1$ & Relative error of $A_1-A_2$ \\
+\midrule
+4 & $7.545301935\times10^{-2}$ & $-1.53354601\times10^{-1}$ & $-5.06615227\times10^{-3}$ \\
+5 & $5.297509501\times10^{-4}$ & $-1.04486588\times10^{-2}$ & $+5.43012728\times10^{-4}$ \\
+6 & $1.180697289\times10^{-8}$ & $-5.31702246\times10^{-5}$ & $+3.61235209\times10^{-7}$ \\
+7 & $3.749239500\times10^{-18}$ & $-9.83931794\times10^{-10}$ & $+3.49296159\times10^{-14}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n=4,5$ we use the exact $S(n)$ in Table~\ref{tab:counts}. At $n=4$, the correction
+$np_1-P_n$ exceeds $A_3$, making the two-term error negative. For $n=6,7$, put
+$U_s=\sum_{i=1}^s(-1)^{i+1}\binom ni p_i$, using $s=3$ at $n=6$ and $s=2$ at $n=7$.
+With $k=s+1$ and $m=K/2^k$, Corollary~\ref{cor:conditional} bounds the magnitude of the next
+term by $W=\binom nk n p_s B(2m)^{-2^{k-2}}$. Bonferroni gives $P_6\in[U_3-W,U_3]$ and
+$P_7\in[U_2,U_2+W]$, with $W$ evaluated at the respective dimension. For a positive approximation
+$a$ and bounds $0<P_{\rm lo}\le P_n\le P_{\rm hi}$, the relative error lies in
+$[1-a/P_{\rm lo},\,1-a/P_{\rm hi}]$. Both endpoints of each resulting interval round to the
+displayed value.
+
+\paragraph{Relation to O'Connor's estimates.}
+O'Connor \cite[p.~48, eq.~(14)]{oconnor1997} gives $p_1\sim n q_1$. The exact permutation expansion and
+the first output Bonferroni bounds in that paper (eqs.~(21) and (36)) already give the leading
+equivalent $P_n\sim np_1\sim n^2 q_1$ together with the bound on $p_2$ from eq.~(27).
+The earlier Theorem~3.2 \cite[p.~371, eq.~(5)]{oconnor1991} reads, in its notation,
+\[
+|\mathcal D^n_{2^{n-1}}|
+=A^n_{2^{n-1}}(1)\left(1+o\!\left(\frac{1}{2^{2^{n-2}}}\right)\right).
+\]
+Its leading count is missing the factor $n$. Even with that factor restored, the relative correction
+is asymptotic to $-\frac{n-1}{2}\frac{q_2}{q_1}$ by the one-output inclusion--exclusion sum,
+and $q_2/q_1\sim\sqrt{2}\,2^{-K/4}$. This contradicts the printed little-$o$ rate.
+Theorem~4.3 and its proof \cite[pp.~374--375, eqs.~(25) and (33)]{oconnor1991} both print
+\[
+|\mathcal N^{n,n}|=2^n!-|C^n_1|\,(1+o(1)).
+\]
+Here $|C^n_1|=K!p_1$. The $i=1$ term of its exact expansion (31) supplies the missing factor
+$n$, giving the failure count $n|C^n_1|(1+o(1))$. The density estimate in the same paper's
+Corollary~4.2, eq.~(34), prints $S(n)/K!=1+o(\sqrt{2^n}/2^{2^{n-1}+n-1})$ in our notation.
+The leading equivalent $P_n\sim\sqrt2\,n^2 2^{-K/2}$ decays more slowly than that rate.
+
+The 1993 formula \cite[p.~76, eq.~(32)]{oconnor1993} and its 1997 counterpart
+\cite[p.~54, eq.~(31)]{oconnor1997} include this multiplicity and print the relative error in the form
+\[
+|\mathcal N^{n,n}|=2^n!-nC^n_1
+\left[1+O\!\left(\frac{2^{5n+4\log n}}{2^{3\cdot2^{n+n/2-1}}}\right)\right],
+\qquad C^n_1=K!p_1.
+\]
+To check the printed rate, let $D$ be the number of degenerate outputs. For $n\ge3$,
+\[
+np_1-P_n=\mathbb E[(D-1)_+]
+\ge \Pr(f_1,f_2\text{ both ignore }x_1)
+=\frac{M(K/2)}{M(K)},\qquad M(L)=\frac{L!}{((L/4)!)^4}
+\quad(4\mid L).
+\]
+Indeed, the first two outputs are a uniform four-colouring of the inputs with $K/4$
+points of each colour. When both outputs ignore $x_1$, the colouring is determined by the
+$K/2$ matching pairs along that direction, with $K/8$ pairs of each colour. By Stirling's
+formula $M(L)\sim 16(2\pi L)^{-3/2}4^L$, so
+$M(K/2)/M(K)\sim 2^{3/2}2^{-K}$. Dividing the exact lower bound by
+$np_1\sim\sqrt{2}\,n^2 2^{-K/2}$ gives
+\[
+\frac{np_1-P_n}{np_1}\ge (2+o(1))\,\frac{2^{-K/2}}{n^2}.
+\]
+This lower bound decays more slowly than the printed relative-error rate, and also more slowly
+than the estimate at the end of the 1997 proof (eq.~(34)), whose denominator is
+$2^{3K/2}\sqrt{\pi K}$. The correction concerns the printed error term. O'Connor's exact
+inclusion--exclusion formula, leading equivalent and density conclusion hold.
 
 \section{The number of degenerate coordinates}\label{sec:dist}
 The number $E_m$ of permutations with exactly $m$ degenerate coordinates is
@@ -247,21 +511,31 @@ is not realizable. For each $n=2,\dots,5$ there is exactly one class of non-real
 whose proper tight blocks are realizable: the incidence matrix of the $n$-cycle (each row has two ones; columns as
 vertices and rows as edges form a cycle; for $n=2$ a double edge).
 
-\begin{conjecture}\label{conj:real}
+\begin{conjecture}[Original statement, verified for $n\le5$, now refuted]\label{conj:real}
 For every $n$, a matrix $M\in\{0,1\}^{n\times n}$ is the dependency matrix of a permutation of $\F_2^n$ iff it
 satisfies (H) and (L).
 \end{conjecture}
+
+\paragraph{Correction (2026-11-29).}
+Conjecture~\ref{conj:real} is false at $n=6$. Exactly $7$ of the $164\,455$ classes satisfying
+(H) and (L) at $n=6$ are unrealizable. The Fano plane incidence matrix is unrealizable at $n=7$.
+The conjecture holds for matrices of corank at most $1$ (rank over $\F_2$ at least $n-1$).
+The forthcoming second paper, \emph{Exact interaction graphs of bijective Boolean networks over $\F_2$}
+(in preparation), proves these results and gives hand proofs and certificates for the seven classes.
+
 Pankratova \cite{pankratova2015,pankratova2016} solved the existence problem for invertible vectorial Boolean
 functions in which every coordinate depends on exactly $k$ variables: for $m=n$ such permutations exist for
 $3\le k\le n$ and not for $k=2$, the case $k=1$ being trivial. The case $k=2$ is consistent with (L), since $n$ rows
 with two ones each always contain a cycle.
 Bijective Boolean networks whose coordinates all have at most two inputs are affine \cite{aracena2025}.
-Conjecture~\ref{conj:real} concerns arbitrary dependency patterns rather than a prescribed number of variables per
+The original Conjecture~\ref{conj:real} concerned arbitrary dependency patterns rather than a prescribed number of variables per
 coordinate; we are not aware of a characterization of realizable dependency matrices in the literature.
 
-\section{The basis-independent version}\label{sec:sstar}
+\section{The output-basis-free version}\label{sec:sstar}
 Let $S^*(n)$ be the number of permutations such that every nonzero component $v\cdot F$ ($v\ne0$) essentially depends
-on all variables. Inclusion--exclusion over the set of degenerate components, grouped by the subspace they span and
+on all variables. This condition is independent of the choice of output basis.
+Equivalently, for each distinguished input direction $e_j$, the differences $F(x)+F(x+e_j)$ span $\F_2^n$ as $x$ varies.
+Inclusion--exclusion over the set of degenerate components, grouped by the subspace they span and
 weighted by the Möbius function of the subspace lattice, reduces $S^*(n)$ to an enumeration of the same tuples as in
 Algorithm A, recording which XOR combinations are degenerate. An independent program enumerates normal forms
 under the output affine group $AGL(n,2)$. Both give
@@ -306,19 +580,27 @@ Pure-Python scripts reproduce $S(n)$ for $n\le3$,
 $C^n(1),C^n(2)$ for $n\le7$, re-count certificate lines, and sum the certificate.
 
 \section{Use of AI tools}
-This work was carried out with Claude models (Anthropic: Claude Opus 5.5 and Claude Sonnet 5.5) acting as separate agents. They searched for the problem
-and the literature, designed and implemented Algorithm A and the other programs, wrote this paper, and, in separate
+Claude models (Anthropic: Claude Opus 5.5 and Claude Sonnet 5.5) acted as separate agents in the original
+computational work. They searched for the problem and the literature, designed and implemented Algorithm A and the
+other programs, drafted the original manuscript, and, in separate
 contexts without access to the generating side's code, wrote the independent implementations (Algorithm B, the
 second programs for $C^n(2)$, $C^6(3)$ and $S^*(4)$) and checked the proofs in Appendix~\ref{app:proofs} against the
 code. The author did not verify the computations or proofs line by line; the correctness of the results rests on the
 agreement of independently written programs, the checks described in Section~\ref{sec:results}, and the published certificate.
+
+Two model families contributed to Sections~\ref{sec:conditional} and~\ref{sec:asymptotics}. Claude derived
+the conditional bound, a separate Claude skeptic checked it and supplied the conditional loop argument, and
+Codex (gpt-6.2-astra) independently reviewed the proof and recomputed the $S(6)$ bracket in an isolated
+context. Codex (gpt-6.2-astra) produced the second-order result, which an independent Claude skeptic
+verified, including the numerical table and the comparison with the printed formulas.
 The author takes responsibility for the content.
 
 \section{Open questions}
 (1) The remaining digits of $S(6)$, in particular the terms of \eqref{eq:ie} in which every variable is ignored by
 some coordinate. (2) An algorithm computing $C^n(k)$ in time polynomial in $2^n$ for fixed $k\ge3$, or for all $k$.
-(3) A proof of Conjecture~\ref{conj:real}. (4) An asymptotic expansion of $S(n)/(2^n)!$ beyond O'Connor's leading term
-explaining the positive correlation in Section~\ref{sec:dist}.
+(3) A characterization of realizable dependency matrices in arbitrary dimension.
+(4) An asymptotic estimate of the distinct-output correction $np_1-P_n$ and of the
+correlation between degenerate coordinates in Section~\ref{sec:dist}.
 
 \appendix
 \section{Correctness of Algorithm A}\label{app:proofs}
