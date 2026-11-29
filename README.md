@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24621884.svg)](https://doi.org/10.5281/zenodo.24621884)
 
 **Cite as:** Keita Yamamoto, *Super dependent S-boxes: exact number of 5-bit permutations whose coordinates depend on
-all input bits*, version 1.0, 2026. Zenodo, https://doi.org/10.5281/zenodo.24621884
+all input bits*, version 1.1, 2026. Zenodo, https://doi.org/10.5281/zenodo.24621884 (all versions; this version: https://doi.org/10.5281/zenodo.24654694)
 
 ## In plain words
 
