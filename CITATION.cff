@@ -4,8 +4,8 @@ title: "Super dependent S-boxes: exact number of 5-bit permutations whose coordi
 authors:
   - family-names: Yamamoto
     given-names: Keita
-version: "1.1"
-date-released: "2026-11-29"
+version: "1.2"
+date-released: "2026-12-10"
 repository-code: "https://github.com/family36/super-dependent-sbox"
 license: [MIT, CC-BY-4.0]
 keywords:

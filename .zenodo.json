@@ -1,12 +1,13 @@
 {
   "title": "Super dependent S-boxes: exact number of 5-bit permutations whose coordinates depend on all input bits",
-  "upload_type": "software",
+  "upload_type": "publication",
+  "publication_type": "preprint",
   "creators": [
     {
       "name": "Yamamoto, Keita"
     }
   ],
-  "description": "<p>Exact computation of S(5) = 262991443122826122033804556173127680, the number of permutations of F<sub>2</sub><sup>5</sup> (5-bit S-boxes) whose coordinate functions all essentially depend on all input variables (super dependent or nondegenerate permutations; L. O'Connor, EUROCRYPT '91; NSUCRYPTO 2022 Problem 5). Also included: all inclusion-exclusion coefficients C<sup>5</sup>(k), C<sup>6</sup>(1..3) and C<sup>7</sup>(1..2), the first 31 digits of S(6) (via a conditional Shearer-type bound) and 35 digits of S(7), the distribution of the number of degenerate coordinates for n &le; 5, exact counts for every dependency matrix for n &le; 5, the basis-independent count for n &le; 4, a table of S-boxes used in practice, two independent implementations of every main number, a certificate for S(5), a second-order asymptotic expansion of the failure probability 1 &minus; S(n)/(2<sup>n</sup>)! (correcting the printed error rate in O'Connor 1993/1997), a note that the dependency-matrix conjecture of version 1.0 is false at n = 6, and a manuscript (not peer reviewed). Code: MIT License; data, results and documentation: CC BY 4.0. The work was carried out with AI assistance; see the README.</p>",
+  "description": "<p>Answers the counting question behind NSUCRYPTO 2022 Problem 5 (super dependent S-boxes) and O'Connor's study of nondegenerate permutations: the exact number of permutations of {0,1}<sup>5</sup> whose every coordinate function essentially depends on every input variable. Manuscript (preprint, not peer reviewed), code, data and certificates.</p><p>Exact computation of S(5) = 262991443122826122033804556173127680, the number of permutations of F<sub>2</sub><sup>5</sup> (5-bit S-boxes) whose coordinate functions all essentially depend on all input variables (super dependent or nondegenerate permutations; L. O'Connor, EUROCRYPT '91; NSUCRYPTO 2022 Problem 5). Also included: all inclusion-exclusion coefficients C<sup>5</sup>(k), C<sup>6</sup>(1..3) and C<sup>7</sup>(1..2), the first 31 digits of S(6) (via a conditional Shearer-type bound) and 35 digits of S(7), the distribution of the number of degenerate coordinates for n &le; 5, exact counts for every dependency matrix for n &le; 5, the basis-independent count for n &le; 4, a table of S-boxes used in practice, two independent implementations of every main number, a certificate for S(5), a second-order asymptotic expansion of the failure probability 1 &minus; S(n)/(2<sup>n</sup>)! (correcting the printed error rate in O'Connor 1993/1997), a note that the dependency-matrix conjecture of version 1.0 is false at n = 6, and a manuscript (not peer reviewed). Code: MIT License; data, results and documentation: CC BY 4.0. The work was carried out with AI assistance; see the README.</p>",
   "license": "cc-by-4.0",
   "keywords": [
     "S-box",
@@ -14,7 +15,51 @@
     "permutations",
     "nondegenerate permutations",
     "enumeration",
-    "NSUCRYPTO"
+    "NSUCRYPTO",
+    "super dependent S-box",
+    "coordinate functions",
+    "essential variables",
+    "O'Connor",
+    "inclusion-exclusion",
+    "cryptography"
   ],
-  "version": "1.1"
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/3-540-46416-6_31",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.1080/0161-119391867773",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.1016/0166-218X(95)00117-A",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "arXiv:2310.05641",
+      "relation": "references",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.17223/2226308X/10/15",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.17223/2226308X/8/14",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    }
+  ],
+  "version": "1.2"
 }
